@@ -744,7 +744,7 @@ textarea:focus{box-shadow:0 0 0 1px var(--gold)}
       <p class="time-ar">الساعة ٧ مساءً</p>
 
       <!-- ✏️ اسم القاعة: بدّل الكلمة اللي جوه السطر اللي تحت، وشيل كلاس pending -->
-      <h2 class="hall pending" id="hall">اسم القاعة</h2>
+      <h2 class="hall" id="hall">Lawyer's Club</h2>
       <span class="pending-note" id="hallNote">يُحدَّث قريباً</span>
       <p class="city" id="city">الإسكندرية</p>
 
@@ -841,7 +841,8 @@ textarea:focus{box-shadow:0 0 0 1px var(--gold)}
   var CFG = {
     eventISO: "2027-02-04T19:00:00+02:00",
     whatsapp: "201029100044",
-    mapFallback: "الإسكندرية، مصر"
+    mapFallback: "الإسكندرية، مصر",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Lawyer%27s+Club%2C+Alexandria&query_place_id=ChIJwemcnpfF9RQR_mDyN56DOMs"
   };
 
   function pad2(n){ return n < 10 ? "0" + n : String(n); }
@@ -890,7 +891,7 @@ textarea:focus{box-shadow:0 0 0 1px var(--gold)}
     ? CFG.mapFallback
     : hallTxt + "، " + cityEl.textContent.trim() + "، مصر";
   var mapBtn = document.getElementById("mapBtn");
-  mapBtn.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+  mapBtn.href = CFG.mapUrl || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query));
 
   /* ─────────── العد التنازلي ─────────── */
   var target = new Date(CFG.eventISO).getTime();
