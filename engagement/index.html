@@ -251,7 +251,7 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
 .rsvp a{pointer-events:auto}
 
 /* ---------- music ---------- */
-.music{position:fixed;left:14px;bottom:86px;z-index:60;width:38px;height:38px;border-radius:50%;
+.music{display:none!important;position:fixed;left:14px;bottom:86px;z-index:60;width:38px;height:38px;border-radius:50%;
   border:1px solid rgba(245,233,214,.4);background:rgba(46,2,1,.72);color:#f5e9d6;display:none;place-items:center;
   cursor:pointer;backdrop-filter:blur(4px);transition:transform .25s,background .25s}
 .music svg{width:17px;height:17px}
@@ -364,6 +364,33 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
 .gift-handle{margin:14px 0 4px;font-family:Lora,"Noto Naskh Arabic",serif;font-size:19px;color:#37080e;direction:ltr;unicode-bidi:embed}
 .gift-powered{margin:0;font-family:Lora,"Noto Naskh Arabic",serif;font-size:13px;color:rgba(55,8,14,.7)}
 .gift-close{position:absolute;top:8px;left:10px;background:transparent;border:0;font-size:22px;line-height:1;color:rgba(55,8,14,.55);cursor:pointer;padding:6px}
+
+/* ===== reference card frames (frame1 / frame2 / guestbook image layers) ===== */
+.on-cream{container-type:inline-size}
+.card.ref-frame{background:transparent;border:0;outline:0;border-radius:0;overflow:visible;box-shadow:none;
+  padding:calc(26.304cqw + 10px) 24px 42px;
+  background-image:var(--f-top),var(--f-bottom),var(--f-mid);
+  background-size:100% 26.304cqw,100% 26.304cqw,100% calc(100% - 2*26.304cqw + 2px);
+  background-position:left top,left bottom,left calc(26.304cqw - 1px);
+  background-repeat:no-repeat;
+  filter:drop-shadow(0 4px 2px rgba(0,0,0,.25))}
+.card.ref-frame::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:1;mix-blend-mode:normal;z-index:0;
+  background-image:url(img/paper-tile.webp);background-size:100% auto;background-repeat:repeat-y;
+  -webkit-mask-image:var(--f-top),var(--f-bottom),var(--f-mid);
+  mask-image:var(--f-top),var(--f-bottom),var(--f-mid);
+  -webkit-mask-size:100% 26.304cqw,100% 26.304cqw,100% calc(100% - 2*26.304cqw + 2px);
+  mask-size:100% 26.304cqw,100% 26.304cqw,100% calc(100% - 2*26.304cqw + 2px);
+  -webkit-mask-position:left top,left bottom,left calc(26.304cqw - 1px);
+  mask-position:left top,left bottom,left calc(26.304cqw - 1px);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.card.ref-frame::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background-image:var(--r-top),var(--r-bottom),var(--r-mid);
+  background-size:100% 26.304cqw,100% 26.304cqw,100% calc(100% - 2*26.304cqw + 2px);
+  background-position:left top,left bottom,left calc(26.304cqw - 1px);
+  background-repeat:no-repeat}
+.card.f1{--f-top:url(img/frame1-background-body-top.webp);--f-bottom:url(img/frame1-background-body-bottom.webp);--f-mid:url(img/frame1-background-body-mid.webp);--r-top:url(img/frame1-background-rule-top.webp);--r-bottom:url(img/frame1-background-rule-bottom.webp);--r-mid:url(img/frame1-background-rule-mid.webp)}
+.card.f2{--f-top:url(img/frame2-background-body-top.webp);--f-bottom:url(img/frame2-background-body-bottom.webp);--f-mid:url(img/frame2-background-body-mid.webp);--r-top:url(img/frame2-background-rule-top.webp);--r-bottom:url(img/frame2-background-rule-bottom.webp);--r-mid:url(img/frame2-background-rule-mid.webp)}
+.card.gb{--f-top:url(img/guestbook-background-body-top.webp);--f-bottom:url(img/guestbook-background-body-bottom.webp);--f-mid:url(img/guestbook-background-body-mid.webp);--r-top:url(img/guestbook-background-rule-top.webp);--r-bottom:url(img/guestbook-background-rule-bottom.webp);--r-mid:url(img/guestbook-background-rule-mid.webp)}
 </style>
 </head>
 <body class="locked">
@@ -423,7 +450,7 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
 
 <!-- ============ CARD 1 : معلومات الحفل ============ -->
   <section class="on-cream" style="padding-top:8px">
-    <div class="card reveal">
+    <div class="card reveal ref-frame f1">
       <h2 class="h-sec center">معلومات الحفل</h2>
       <p class="center body-txt" style="margin:0 0 14px">بكل الحب والسرور نعلن عن خطوبة أبنائنا</p>
       <div class="center" style="margin:0 0 22px">
@@ -440,18 +467,6 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
         <div class="sep"></div>
         <div class="mo">فبراير<div class="yr">2027</div></div>
       </div>
-      <svg class="swag" viewBox="0 0 420 96" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="vel" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#4a0a14"/><stop offset=".28" stop-color="#7c1224"/>
-            <stop offset=".5" stop-color="#3d070f"/><stop offset=".72" stop-color="#7a1022"/>
-            <stop offset="1" stop-color="#470911"/>
-          </linearGradient>
-        </defs>
-        <path d="M0 74 C 60 30, 120 96, 190 62 C 250 33, 300 84, 420 46 L420 96 L0 96 Z" fill="url(#vel)"/>
-        <path d="M0 74 C 60 30, 120 96, 190 62 C 250 33, 300 84, 420 46" fill="none" stroke="rgba(255,225,215,.28)" stroke-width="1.2"/>
-        <path d="M0 84 C 70 52, 130 104, 200 74 C 262 47, 312 92, 420 62" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2.4"/>
-      </svg>
     </div>
   </section>
 
@@ -474,7 +489,7 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
 
   <!-- ============ CARD 2 : معلومات الاستقبال ============ -->
   <section class="on-cream" style="padding-top:0">
-    <div class="card reveal">
+    <div class="card reveal ref-frame f2">
       <h2 class="h-sec center">معلومات الاستقبال</h2>
       <p class="center body-txt" style="margin:0 0 10px;font-size:13px">سيقام الحفل في:</p>
       <p class="center" style="margin:0;font-size:15px;color:rgba(55,8,14,.92)">نادي المحامين، كورنيش فلمنج</p>
@@ -504,18 +519,6 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
         <div class="grid days" id="cal"></div>
       </div>
       <div class="center" style="margin-top:18px"><a class="btn" id="ics" href="#" target="_blank" rel="noopener">أضف إلى التقويم</a></div>
-      <svg class="swag" viewBox="0 0 420 96" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="vel" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#4a0a14"/><stop offset=".28" stop-color="#7c1224"/>
-            <stop offset=".5" stop-color="#3d070f"/><stop offset=".72" stop-color="#7a1022"/>
-            <stop offset="1" stop-color="#470911"/>
-          </linearGradient>
-        </defs>
-        <path d="M0 74 C 60 30, 120 96, 190 62 C 250 33, 300 84, 420 46 L420 96 L0 96 Z" fill="url(#vel)"/>
-        <path d="M0 74 C 60 30, 120 96, 190 62 C 250 33, 300 84, 420 46" fill="none" stroke="rgba(255,225,215,.28)" stroke-width="1.2"/>
-        <path d="M0 84 C 70 52, 130 104, 200 74 C 262 47, 312 92, 420 62" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2.4"/>
-      </svg>
     </div>
   </section>
 
@@ -530,7 +533,7 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
 
   <!-- ============ CARD 3 : برنامج اليوم ============ -->
   <section class="on-cream" style="padding-top:8px">
-    <div class="card reveal" style="padding-bottom:48px">
+    <div class="card reveal ref-frame f2" style="padding-bottom:48px">
       <h2 class="h-sec center">برنامج اليوم</h2>
       <div class="tl">
         <div class="tl-row"><div class="t">20:00</div><div class="dot"></div><div class="lab">بداية الاحتفال</div></div>
@@ -541,7 +544,7 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
 
   <!-- ============ CARD 4 : سجل التهاني ============ -->
   <section class="on-cream" style="padding-top:8px">
-    <div class="card reveal" style="padding-bottom:44px">
+    <div class="card reveal ref-frame gb" style="padding-bottom:44px">
       <h2 class="h-sec center">سجل التهاني</h2>
       <form class="gb" id="gb">
         <input id="gb-name" type="text" placeholder="ادخل اسمك *" maxlength="40" required>
