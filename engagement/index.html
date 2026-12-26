@@ -799,6 +799,12 @@ ol.rtl li.contents{display:contents}
     gx=null;
   },{passive:true});
   gset(0);
+  /* autoplay, matching the reference: advance every 1400ms (1100ms transition + ~300ms hold), loops, no hover pause */
+  var gAuto = gn > 1 ? setInterval(function(){ gset(gi+1); }, 1400) : null;
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) { if (gAuto) { clearInterval(gAuto); gAuto = null; } }
+    else if (gn > 1 && !gAuto) { gAuto = setInterval(function(){ gset(gi+1); }, 1400); }
+  });
 
   /* ---- guestbook: counter only, saving is handled by the Firestore module ---- */
   var msg=document.getElementById("gb-msg"), cnt=document.getElementById("cnt");
