@@ -19,13 +19,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-/* real font files taken from the reference page (Google Fonts, OFL) */
-@font-face{font-family:"Noto Naskh Arabic";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/noto-naskh-arabic-arabic.woff2) format("woff2");unicode-range:u+6??,u+750-77f,u+870-891,u+897-8e1,u+8e3-8ff,u+200c-200e,u+2010-2011,u+204f,u+2e41,u+fb50-fdff,u+fe70-fe74,u+fe76-fefc,u+102e0-102fb,u+10e60-10e7e,u+10ec2-10ec7,u+10ec9-10eee,u+10ef?,u+1ee00-1ee03,u+1ee05-1ee1f,u+1ee21-1ee22,u+1ee24,u+1ee27,u+1ee29-1ee32,u+1ee34-1ee37,u+1ee39,u+1ee3b,u+1ee42,u+1ee47,u+1ee49,u+1ee4b,u+1ee4d-1ee4f,u+1ee51-1ee52,u+1ee54,u+1ee57,u+1ee59,u+1ee5b,u+1ee5d,u+1ee5f,u+1ee61-1ee62,u+1ee64,u+1ee67-1ee6a,u+1ee6c-1ee72,u+1ee74-1ee77,u+1ee79-1ee7c,u+1ee7e,u+1ee80-1ee89,u+1ee8b-1ee9b,u+1eea1-1eea3,u+1eea5-1eea9,u+1eeab-1eebb,u+1eef0-1eef1}
-@font-face{font-family:"Noto Naskh Arabic";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/noto-naskh-arabic-latin-ext.woff2) format("woff2");unicode-range:u+100-2ba,u+2bd-2c5,u+2c7-2cc,u+2ce-2d7,u+2dd-2ff,u+304,u+308,u+329,u+1d00-1dbf,u+1e00-1e9f,u+1ef2-1eff,u+2020,u+20a0-20ab,u+20ad-20c4,u+2113,u+2c60-2c7f,u+a720-a7ff}
-@font-face{font-family:"Noto Naskh Arabic";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/noto-naskh-arabic-latin.woff2) format("woff2");unicode-range:u+??,u+131,u+152-153,u+2bb-2bc,u+2c6,u+2da,u+2dc,u+304,u+308,u+329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd}
-@font-face{font-family:"Cairo";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/cairo-arabic.woff2) format("woff2");unicode-range:u+6??,u+750-77f,u+870-891,u+897-8e1,u+8e3-8ff,u+200c-200e,u+2010-2011,u+204f,u+2e41,u+fb50-fdff,u+fe70-fe74,u+fe76-fefc,u+102e0-102fb,u+10e60-10e7e,u+10ec2-10ec7,u+10ec9-10eee,u+10ef?,u+1ee00-1ee03,u+1ee05-1ee1f,u+1ee21-1ee22,u+1ee24,u+1ee27,u+1ee29-1ee32,u+1ee34-1ee37,u+1ee39,u+1ee3b,u+1ee42,u+1ee47,u+1ee49,u+1ee4b,u+1ee4d-1ee4f,u+1ee51-1ee52,u+1ee54,u+1ee57,u+1ee59,u+1ee5b,u+1ee5d,u+1ee5f,u+1ee61-1ee62,u+1ee64,u+1ee67-1ee6a,u+1ee6c-1ee72,u+1ee74-1ee77,u+1ee79-1ee7c,u+1ee7e,u+1ee80-1ee89,u+1ee8b-1ee9b,u+1eea1-1eea3,u+1eea5-1eea9,u+1eeab-1eebb,u+1eef0-1eef1}
-@font-face{font-family:"Cairo";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/cairo-latin-ext.woff2) format("woff2");unicode-range:u+100-2ba,u+2bd-2c5,u+2c7-2cc,u+2ce-2d7,u+2dd-2ff,u+304,u+308,u+329,u+1d00-1dbf,u+1e00-1e9f,u+1ef2-1eff,u+2020,u+20a0-20ab,u+20ad-20c4,u+2113,u+2c60-2c7f,u+a720-a7ff}
-@font-face{font-family:"Cairo";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/cairo-latin.woff2) format("woff2");unicode-range:u+??,u+131,u+152-153,u+2bb-2bc,u+2c6,u+2da,u+2dc,u+304,u+308,u+329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd}
+/* Arabic display Kufi (Kufam, OFL) self-hosted woff2, arabic + latin subsets */
+@font-face{font-family:"Kufi";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/kufam-arabic.woff2) format("woff2");unicode-range:u+6??,u+750-77f,u+870-891,u+897-8e1,u+8e3-8ff,u+200c-200e,u+2010-2011,u+204f,u+2e41,u+fb50-fdff,u+fe70-fe74,u+fe76-fefc,u+102e0-102fb,u+10e60-10e7e,u+10ec2-10ec7,u+10ec9-10eee,u+10ef?,u+1ee00-1ee03,u+1ee05-1ee1f,u+1ee21-1ee22,u+1ee24,u+1ee27,u+1ee29-1ee32,u+1ee34-1ee37,u+1ee39,u+1ee3b,u+1ee42,u+1ee47,u+1ee49,u+1ee4b,u+1ee4d-1ee4f,u+1ee51-1ee52,u+1ee54,u+1ee57,u+1ee59,u+1ee5b,u+1ee5d,u+1ee5f,u+1ee61-1ee62,u+1ee64,u+1ee67-1ee6a,u+1ee6c-1ee72,u+1ee74-1ee77,u+1ee79-1ee7c,u+1ee7e,u+1ee80-1ee89,u+1ee8b-1ee9b,u+1eea1-1eea3,u+1eea5-1eea9,u+1eeab-1eebb,u+1eef0-1eef1}
+@font-face{font-family:"Kufi";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/kufam-latin.woff2) format("woff2");unicode-range:u+??,u+131,u+152-153,u+2bb-2bc,u+2c6,u+2da,u+2dc,u+304,u+308,u+329,u+2000-206f,u+20ac,u+2122,u+2191,u+2193,u+2212,u+2215,u+feff,u+fffd}
 </style>
 <style>
 :root{
@@ -43,7 +39,7 @@
 html,body{margin:0;padding:0}
 body{
   background:var(--bg);color:var(--cream-2);
-  font-family:Cairo,"Segoe UI",system-ui,sans-serif;font-weight:300;
+  font-family:"Kufi","Segoe UI",system-ui,sans-serif;font-weight:300;
   line-height:1.75;-webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
@@ -65,10 +61,10 @@ section{position:relative;padding:64px 22px}
 .center{text-align:center}
 
 /* ---------- typography ---------- */
-.h-sec{font-family:"Noto Naskh Arabic",Amiri,"Times New Roman",serif;font-weight:700;font-size:20px;line-height:1.6;margin:0 0 16px;letter-spacing:normal}
+.h-sec{font-family:"Kufi","Times New Roman",serif;font-weight:600;font-size:20px;line-height:1.6;margin:0 0 16px;letter-spacing:normal}
 .on-dark .h-sec{color:var(--cream-2)}
 .on-cream .h-sec{color:var(--wine)}
-.script{font-family:"Noto Naskh Arabic",Amiri,serif;font-weight:600;line-height:1.6;letter-spacing:normal}
+.script{font-family:"Kufi",serif;font-weight:600;line-height:1.6;letter-spacing:normal}
 .body-txt{font-size:12px;color:rgba(55,8,14,.86)}
 .on-dark .body-txt{color:rgba(245,233,214,.85)}
 .num{font-family:"Cormorant Garamond","Times New Roman",serif;font-weight:400;font-variant-numeric:lining-nums}
@@ -95,7 +91,7 @@ section{position:relative;padding:64px 22px}
   gap:26px;text-align:center;padding:32px 24px;transition:opacity 1s ease,visibility 1s ease}
 #cover.hide{opacity:0;visibility:hidden;pointer-events:none}
 #cover .kicker{font-size:13px;letter-spacing:normal;color:rgba(245,233,214,.6);margin:0}
-#cover .names{font-family:"Noto Naskh Arabic",Amiri,serif;font-weight:600;font-size:clamp(30px,9vw,42px);line-height:1.55;color:var(--cream-2);margin:0;letter-spacing:normal}
+#cover .names{font-family:"Kufi",serif;font-weight:600;font-size:clamp(30px,9vw,42px);line-height:1.55;color:var(--cream-2);margin:0;letter-spacing:normal}
 #cover .amp{font-family:"Cormorant Garamond",serif;font-size:.62em;color:var(--gold);display:block;line-height:1}
 .env{width:min(74vw,300px);aspect-ratio:1.5/1;position:relative;margin:4px auto 6px;cursor:pointer;
   filter:drop-shadow(0 26px 34px rgba(0,0,0,.55))}
@@ -120,13 +116,13 @@ section{position:relative;padding:64px 22px}
 .seal{position:absolute;left:50%;top:46%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;z-index:4;
   background:radial-gradient(circle at 35% 30%,#e6c078,#c3912f 45%,#8d6520 100%);
   box-shadow:0 6px 16px rgba(0,0,0,.45), inset 0 -2px 6px rgba(0,0,0,.25), inset 0 2px 4px rgba(255,255,255,.5);
-  display:grid;place-items:center;font-family:"Noto Naskh Arabic",Amiri,serif;font-weight:700;font-size:17px;color:#5a3a0d;
+  display:grid;place-items:center;font-family:"Kufi",serif;font-weight:700;font-size:17px;color:#5a3a0d;
   transition:opacity .45s ease,transform .45s ease}
 .env.letter-out .seal{opacity:0;transform:scale(.7)}
 .env-hint{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);font-size:12px;letter-spacing:normal;color:rgba(245,233,214,.5)}
 .btn-open{margin-top:6px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
   padding:11px 34px;border-radius:999px;border:1px solid rgba(195,145,47,.55);
-  background:rgba(55,8,14,.72);color:var(--cream-2);font-family:Cairo,sans-serif;font-weight:400;font-size:16px;
+  background:rgba(55,8,14,.72);color:var(--cream-2);font-family:"Kufi",sans-serif;font-weight:400;font-size:16px;
   cursor:pointer;position:relative;overflow:hidden;transition:background .3s}
 .btn-open:hover{background:rgba(90,14,26,.9)}
 .btn-open::after{content:"";position:absolute;top:0;bottom:0;width:34px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:shine 3.4s ease-in-out infinite}
@@ -135,9 +131,9 @@ section{position:relative;padding:64px 22px}
 /* ---------- hero ---------- */
 .hero{padding:56px 22px 30px;text-align:center}
 .hero .kicker{font-size:13px;letter-spacing:normal;color:rgba(245,233,214,.62);margin:0 0 16px}
-.hero .names{font-family:"Noto Naskh Arabic",Amiri,serif;font-weight:600;font-size:clamp(34px,11vw,52px);line-height:1.55;margin:0;color:var(--cream-2);letter-spacing:normal}
+.hero .names{font-family:"Kufi",serif;font-weight:600;font-size:clamp(34px,11vw,52px);line-height:1.55;margin:0;color:var(--cream-2);letter-spacing:normal}
 .hero .amp{display:block;font-family:"Cormorant Garamond",serif;font-size:.5em;color:var(--gold);line-height:1.1;margin:2px 0}
-.hero .date-line{margin:14px 0 0;font-family:Cairo;font-size:15px;letter-spacing:normal;color:rgba(245,233,214,.8)}
+.hero .date-line{margin:14px 0 0;font-family:"Kufi";font-size:15px;letter-spacing:normal;color:rgba(245,233,214,.8)}
 .rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px auto 0;max-width:260px}
 .rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(195,145,47,.75))}
 .rule i:last-child{background:linear-gradient(270deg,transparent,rgba(195,145,47,.75))}
@@ -153,7 +149,7 @@ section{position:relative;padding:64px 22px}
 .dateblock{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px 0 4px;color:var(--wine)}
 .dateblock .big{font-family:"Cormorant Garamond",serif;font-size:58px;line-height:1;font-weight:500}
 .dateblock .sep{width:1px;height:44px;background:rgba(55,8,14,.45)}
-.dateblock .mo{text-align:center;font-family:Amiri,serif;font-size:15px;line-height:1.35}
+.dateblock .mo{text-align:center;font-family:"Kufi",serif;font-size:15px;line-height:1.35}
 .dateblock .yr{font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:.08em;opacity:.85}
 
 /* ---------- countdown ---------- */
@@ -168,7 +164,7 @@ section{position:relative;padding:64px 22px}
 
 /* ---------- calendar ---------- */
 .cal{margin:22px 0 0;border:1px solid rgba(55,8,14,.25);border-radius:8px;padding:12px 10px 10px;background:rgba(255,255,255,.22)}
-.cal h4{margin:0 0 8px;font-family:Amiri,serif;font-weight:700;font-size:15px;text-align:center;color:var(--wine)}
+.cal h4{margin:0 0 8px;font-family:"Kufi",serif;font-weight:600;font-size:15px;text-align:center;color:var(--wine)}
 .cal .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
 .cal .grid.days{margin-top:2px}
 .cal .wd{font-size:11px;color:rgba(55,8,14,.6);padding:4px 0;line-height:1.4}
@@ -180,14 +176,14 @@ section{position:relative;padding:64px 22px}
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 26px;border-radius:999px;
   border:1px solid rgba(55,8,14,.6);background:var(--wine);color:var(--cream-2);text-decoration:none;
-  font-family:Cairo,sans-serif;font-size:14.5px;font-weight:400;letter-spacing:normal;cursor:pointer;
+  font-family:"Kufi",sans-serif;font-size:14.5px;font-weight:400;letter-spacing:normal;cursor:pointer;
   box-shadow:0 8px 20px -10px rgba(55,8,14,.85)}
 .btn.ghost{background:transparent;color:var(--cream-2);border-color:rgba(245,233,214,.45)}
 .btn svg{width:16px;height:16px}
 
 /* ---------- gallery (reference coverflow) ---------- */
 .gal-sec{position:relative;width:100%;max-width:441px;margin:0 auto;padding:0 12.13%}
-.gal-sec h2{font-size:20px;line-height:1.4;color:#f5e9d6;font-weight:700;text-align:center;margin:0;letter-spacing:0;font-family:"Noto Naskh Arabic",Amiri,serif}
+.gal-sec h2{font-size:20px;line-height:1.4;color:#f5e9d6;font-weight:600;text-align:center;margin:0;letter-spacing:0;font-family:"Kufi",serif}
 .stage{position:relative;height:340px;margin-top:18px;touch-action:pan-y}
 .flow{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;perspective:1000px}
 .pcard{position:absolute;height:92%;aspect-ratio:2/3;border-radius:16px;overflow:hidden;
@@ -218,12 +214,12 @@ section{position:relative;padding:64px 22px}
 .tl-row{display:flex;align-items:center;gap:12px;padding:11px 0;position:relative}
 .tl-row .t{width:64px;text-align:left;font-family:"Cormorant Garamond",serif;font-size:16px;color:rgba(55,8,14,.9)}
 .tl-row .dot{width:7px;height:7px;border-radius:50%;background:var(--wine);flex:0 0 auto;position:relative;z-index:2}
-.tl-row .lab{flex:1;text-align:right;font-family:Cairo;font-size:12px;color:rgba(55,8,14,.92)}
+.tl-row .lab{flex:1;text-align:right;font-family:"Kufi";font-size:12px;color:rgba(55,8,14,.92)}
 
 /* ---------- guestbook ---------- */
 .gb{display:grid;gap:10px;margin:6px 0 18px}
 .gb input,.gb textarea{width:100%;background:rgba(255,255,255,.45);border:1px solid rgba(55,8,14,.28);border-radius:6px;
-  padding:11px 12px;font-family:Cairo,sans-serif;font-size:12px;color:var(--wine);outline:none}
+  padding:11px 12px;font-family:"Kufi",sans-serif;font-size:12px;color:var(--wine);outline:none}
 .gb textarea{min-height:96px;resize:vertical}
 .gb input:focus,.gb textarea:focus{border-color:rgba(55,8,14,.6);background:rgba(255,255,255,.62)}
 .gb .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -240,7 +236,7 @@ section{position:relative;padding:64px 22px}
 
 /* ---------- footer ---------- */
 footer{padding:36px 22px 120px;text-align:center;position:relative;z-index:1}
-footer .line{font-family:"Noto Naskh Arabic",Amiri,serif;font-size:15px;line-height:1.9;color:rgba(245,233,214,.92);margin:0 auto;max-width:330px}
+footer .line{font-family:"Kufi",serif;font-size:15px;line-height:1.9;color:rgba(245,233,214,.92);margin:0 auto;max-width:330px}
 footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,233,214,.4)}
 
 /* ---------- sticky rsvp ---------- */
@@ -256,7 +252,7 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
 .music.on{background:linear-gradient(to bottom right,rgba(245,233,214,.9),#f5e9d6);color:#37080e}
 .music:hover{transform:scale(1.1)}
 .music.show{display:grid}
-.mhint{position:fixed;right:16px;bottom:112px;z-index:60;background:rgba(55,8,14,.72);color:#f5e9d6;font-family:Cairo,sans-serif;font-size:12px;padding:7px 12px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity .3s}
+.mhint{position:fixed;right:16px;bottom:112px;z-index:60;background:rgba(55,8,14,.72);color:#f5e9d6;font-family:"Kufi",sans-serif;font-size:12px;padding:7px 12px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity .3s}
 .mhint.show{opacity:1}
 .music.spin svg{animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -298,17 +294,17 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
 @media(min-width:768px){.gcard-body{padding:96px 24px 32px}}
 .gnames{margin:0 0 8px;display:flex;flex-direction:column;align-items:center;line-height:1.25;color:#37080e;font-size:30px}
 @media(min-width:640px){.gnames{font-size:36px}}
-.gnames span{display:block;width:100%;text-align:center;font-family:Carattere,"Noto Naskh Arabic",cursive}
-.gnames .amp2{font-family:Whisper,"Noto Naskh Arabic",cursive;font-size:18px;line-height:1;margin:2px 0}
+.gnames span{display:block;width:100%;text-align:center;font-family:Carattere,"Kufi",cursive}
+.gnames .amp2{font-family:Whisper,"Kufi",cursive;font-size:18px;line-height:1;margin:2px 0}
 @media(min-width:640px){.gnames .amp2{font-size:20px}}
 .gdiv{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px}
 .gdiv i{width:40px;height:1px;display:block}
 .gdiv i.l{background:linear-gradient(to right,transparent,#c3912f)}
 .gdiv i.r{background:linear-gradient(to left,transparent,#c3912f)}
 .gdiv span{color:#c3912f;opacity:.7;font-size:14px;line-height:1}
-.gdate{color:rgba(0,0,0,.78);font-family:Lora,"Noto Naskh Arabic",serif;font-size:18px;margin:0 0 20px}
-.ggreet{color:rgba(0,0,0,.78);font-family:Lora,"Noto Naskh Arabic",serif;font-size:18px;font-weight:300;margin:0 0 8px}
-.gbtn{margin:16px auto 0;display:inline-flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:10px 32px;border-radius:999px;border:0;background:#37080e;color:#f5e9d6;box-shadow:0 4px 14px rgba(55,8,14,.35);font-family:Lora,"Noto Naskh Arabic",serif;font-size:18px;font-weight:500;cursor:pointer;user-select:none}
+.gdate{color:rgba(0,0,0,.78);font-family:Lora,"Kufi",serif;font-size:18px;margin:0 0 20px}
+.ggreet{color:rgba(0,0,0,.78);font-family:Lora,"Kufi",serif;font-size:18px;font-weight:300;margin:0 0 8px}
+.gbtn{margin:16px auto 0;display:inline-flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:10px 32px;border-radius:999px;border:0;background:#37080e;color:#f5e9d6;box-shadow:0 4px 14px rgba(55,8,14,.35);font-family:Lora,"Kufi",serif;font-size:18px;font-weight:500;cursor:pointer;user-select:none}
 .gbtn .shine{position:absolute;top:0;height:100%;width:32px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:shine 3s ease-in-out infinite;pointer-events:none;left:-100%}
 .particle{position:absolute;left:50%;top:50px;width:6px;height:6px;border-radius:999px;background:#f5e9d6;pointer-events:none;z-index:31;animation:particle-burst .9s ease-out forwards}
 @keyframes seal-pulse{0%,100%{transform:translate(-50%,-50%) scale(1);box-shadow:0 4px 20px var(--shadow-color)}50%{transform:translate(-50%,-50%) scale(1.06);box-shadow:0 6px 35px var(--shadow-color)}}
@@ -327,17 +323,17 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
 .cov-hands img{position:absolute;left:50%;top:18.14cqw;width:136.05%;height:auto;max-width:none;transform:translateX(-50%);pointer-events:none}
 @media(min-width:768px){.cov-hands img{width:146.05%}}
 .cov-body{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;width:100%;padding-top:7.26cqw;padding-bottom:27.21cqw}
-.cov-kicker{margin:0;font-family:"Playfair Display","Noto Naskh Arabic",serif;font-weight:600;font-size:clamp(11px,3.401cqw,24px);line-height:1.25;letter-spacing:.14em;color:#f5e9d6;text-align:center;white-space:pre-line;text-transform:uppercase}
+.cov-kicker{margin:0;font-family:"Playfair Display","Kufi",serif;font-weight:600;font-size:clamp(11px,3.401cqw,24px);line-height:1.25;letter-spacing:0;color:#f5e9d6;text-align:center;white-space:pre-line;text-transform:uppercase}
 .cov-names{margin-top:111.34cqw;display:flex;flex-direction:column;align-items:center;gap:1.814cqw;width:80%}
 .cov-names p{margin:0;width:100%;text-align:center}
-.cov-names .n1,.cov-names .n2{font-family:Carattere,"Noto Naskh Arabic",cursive;color:#f5e9d6;font-size:clamp(24px,10.204cqw,45px);line-height:1.15;font-weight:400}
-.cov-names .amp3{font-family:Whisper,"Noto Naskh Arabic",cursive;color:#f5e9d6;font-size:clamp(16px,6.803cqw,47px);line-height:1.24}
+.cov-names .n1,.cov-names .n2{font-family:Carattere,"Kufi",cursive;color:#f5e9d6;font-size:clamp(24px,10.204cqw,45px);line-height:1.15;font-weight:400}
+.cov-names .amp3{font-family:Whisper,"Kufi",cursive;color:#f5e9d6;font-size:clamp(16px,6.803cqw,47px);line-height:1.24}
 
 /* ===== gift box (reference igb) ===== */
 .gift-sec{text-align:center;padding:8px 0 4px}
 #gift{text-align:center}
 #gift .gift-h{text-align:center;width:100%;display:block}
-.gift-h{font-family:"Times New Roman","Noto Naskh Arabic",serif;font-weight:700;color:#f5e9d6;font-size:20px;margin:0 0 16px;letter-spacing:0;text-transform:uppercase}
+.gift-h{font-family:"Times New Roman","Kufi",serif;font-weight:600;color:#f5e9d6;font-size:20px;margin:0 0 16px;letter-spacing:0;text-transform:uppercase}
 @media(min-width:768px){.gift-h{font-size:27px}}
 .gift-btn{position:relative;width:268px;height:287px;background:transparent;border:0;cursor:pointer;outline:none;display:block;margin:0 auto}
 @media(min-width:768px){.gift-btn{width:341px;height:366px}}
@@ -345,7 +341,7 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
 .gift-img{display:block;width:auto;height:100%;max-width:100%;object-fit:contain;transition:transform .3s ease;transform-origin:50% 100%}
 .gift-btn:active .gift-img,.gift-btn.open .gift-img{animation:igbBoxPop .7s cubic-bezier(.34,1.56,.64,1) forwards}
 .gift-bob{animation:igbGiftBob 3s ease-in-out infinite}
-.gift-hint{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:500;color:#f5e9d6;margin:0;animation:igbHintPulse 2s ease-in-out infinite;font-family:Cairo,sans-serif}
+.gift-hint{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:500;color:#f5e9d6;margin:0;animation:igbHintPulse 2s ease-in-out infinite;font-family:"Kufi",sans-serif}
 .spark{position:absolute;pointer-events:none;z-index:20;color:#f5e9d6;line-height:1}
 .spark.s1{top:8%;left:14%;font-size:23px;animation:igbSparkleAnim 2s ease-in-out infinite}
 .spark.s2{top:18%;right:10%;font-size:17px;animation:igbSparkleAnim 2s ease-in-out .6s infinite}
@@ -359,11 +355,11 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
 .gift-dlg{border:0;padding:0;background:transparent;max-width:min(92vw,440px);width:100%}
 .gift-dlg::backdrop{background:rgba(20,1,2,.72)}
 .gift-panel{background:#f1e3cf;border-radius:14px;padding:26px 22px 22px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.5);position:relative}
-.gift-panel h3{margin:0 0 4px;font-family:"Times New Roman","Noto Naskh Arabic",serif;font-weight:700;color:#37080e;font-size:20px}
-.gift-panel p.sub{margin:0 0 16px;color:rgba(55,8,14,.72);font-family:Cairo,sans-serif;font-size:13px}
+.gift-panel h3{margin:0 0 4px;font-family:"Times New Roman","Kufi",serif;font-weight:600;color:#37080e;font-size:20px}
+.gift-panel p.sub{margin:0 0 16px;color:rgba(55,8,14,.72);font-family:"Kufi",sans-serif;font-size:13px}
 .gift-qr{display:block;width:100%;max-width:280px;height:auto;margin:0 auto;image-rendering:auto}
-.gift-handle{margin:14px 0 4px;font-family:Lora,"Noto Naskh Arabic",serif;font-size:19px;color:#37080e;direction:ltr;unicode-bidi:embed}
-.gift-powered{margin:0;font-family:Lora,"Noto Naskh Arabic",serif;font-size:13px;color:rgba(55,8,14,.7)}
+.gift-handle{margin:14px 0 4px;font-family:Lora,"Kufi",serif;font-size:19px;color:#37080e;direction:ltr;unicode-bidi:embed}
+.gift-powered{margin:0;font-family:Lora,"Kufi",serif;font-size:13px;color:rgba(55,8,14,.7)}
 .gift-close{position:absolute;top:8px;left:10px;background:transparent;border:0;font-size:22px;line-height:1;color:rgba(55,8,14,.55);cursor:pointer;padding:6px}
 
 /* ===== reference card frames (frame1 / frame2 / guestbook image layers) ===== */
@@ -403,19 +399,19 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
 @media(min-width:768px){.mapbox img{height:418px}}
 .osm-credit{margin:6px 0 0;font-size:11px;color:rgba(245,233,214,.55);letter-spacing:0}
 
-.refdate{display:flex;align-items:center;justify-content:center;gap:9px;color:#37080e;font-family:"Times New Roman","Noto Naskh Arabic",serif;margin:6px 0 0}
+.refdate{display:flex;align-items:center;justify-content:center;gap:9px;color:#37080e;font-family:"Times New Roman","Kufi",serif;margin:6px 0 0}
 .refdate .rd-day{font-size:57px;line-height:1}
 .refdate .rd-sep{width:1px;height:46px;background:#37080e}
 .refdate .rd-col{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;font-size:17px;text-transform:uppercase;line-height:1.1}
-.cd-h{margin:19px 0 0;text-align:center;font-size:15px;text-transform:uppercase;color:#000;font-family:"Times New Roman","Noto Naskh Arabic",serif;font-weight:700}
-.cd-text{margin:8px 0 0;text-align:center;font-size:15px;font-weight:600;color:#37080e;font-family:"Times New Roman","Noto Naskh Arabic",serif}
+.cd-h{margin:19px 0 0;text-align:center;font-size:15px;text-transform:uppercase;color:#000;font-family:"Times New Roman","Kufi",serif;font-weight:600}
+.cd-text{margin:8px 0 0;text-align:center;font-size:15px;font-weight:600;color:#37080e;font-family:"Times New Roman","Kufi",serif}
 .cd-times{display:flex;align-items:center;justify-content:center;gap:32px;margin:16px 0 0}
 .cd-t{display:flex;flex-direction:column;align-items:center}
-.cd-t .lbl{font-size:11px;text-transform:uppercase;color:#000;font-family:"Times New Roman","Noto Naskh Arabic",serif}
-.cd-t .val{margin-top:4px;font-size:20px;font-weight:600;color:#37080e;font-family:"Times New Roman","Noto Naskh Arabic",serif}
-ol.rtl{position:relative;margin:0 auto;display:grid;width:100%;max-width:460px;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);align-items:center;column-gap:24px;row-gap:32px;font-family:Cairo,Arial,sans-serif;padding:0;list-style:none}
+.cd-t .lbl{font-size:11px;text-transform:uppercase;color:#000;font-family:"Times New Roman","Kufi",serif}
+.cd-t .val{margin-top:4px;font-size:20px;font-weight:600;color:#37080e;font-family:"Times New Roman","Kufi",serif}
+ol.rtl{position:relative;margin:0 auto;display:grid;width:100%;max-width:460px;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);align-items:center;column-gap:24px;row-gap:32px;font-family:"Kufi",Arial,sans-serif;padding:0;list-style:none}
 ol.rtl li.contents{display:contents}
-.rt-time{padding-top:2px;text-align:left;font-size:13px;line-height:1.35;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#000}
+.rt-time{padding-top:2px;text-align:left;font-size:13px;line-height:1.35;letter-spacing:0;font-variant-numeric:tabular-nums;color:#000;font-family:"Kufi","Times New Roman",serif}
 .rt-rail{position:relative;display:flex;align-items:center;justify-content:center;align-self:stretch}
 .rt-line{position:absolute;left:50%;transform:translateX(-50%);width:1px;top:-32px;bottom:-32px;background:rgba(55,8,14,.4)}
 .rt-line.first{top:50%}
@@ -427,16 +423,16 @@ ol.rtl li.contents{display:contents}
 .ref-footer .rf-decor{position:absolute;inset:0;pointer-events:none;z-index:20;transform:scaleX(-1)}
 .ref-footer .rf-flower{position:absolute;left:78.68%;bottom:-5.32cqw;width:33.79%;animation:mv3Float 5.5s ease-in-out infinite;animation-delay:1s;--mv3-rise:-10px}
 .ref-footer footer{position:relative;z-index:20;display:flex;flex-direction:column;align-items:center;width:100%;padding:0 8.503%;text-align:center}
-.ref-footer .rf-line{margin:0;font-size:11px;line-height:1.5;color:#f5e9d6;font-family:Cairo,Arial,sans-serif;white-space:pre-line}
+.ref-footer .rf-line{margin:0;font-size:clamp(10px,2.82vw,11px);line-height:1.5;color:#f5e9d6;font-family:"Kufi",Arial,sans-serif;white-space:pre-line}
 @media(min-width:768px){.ref-footer .rf-line{font-size:15px;max-width:560px}}
-.cd{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 0;color:#37080e;font-family:"Times New Roman","Noto Naskh Arabic",serif}
+.cd{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 0;color:#37080e;font-family:"Times New Roman","Kufi",serif}
 .cd .u{display:flex;flex-direction:column;align-items:center}
 .cd .v{font-size:26px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums;color:#37080e}
-.cd .l{font-size:11px;text-transform:uppercase;color:#000;margin-top:4px;font-family:"Times New Roman","Noto Naskh Arabic",serif}
+.cd .l{font-size:11px;text-transform:uppercase;color:#000;margin-top:4px;font-family:"Times New Roman","Kufi",serif}
 .cd .dots{color:rgba(55,8,14,.5);font-size:20px;line-height:1}
 .times{display:flex;align-items:center;justify-content:center;gap:32px;margin:16px 0 0}
-.times .k{font-size:11px;text-transform:uppercase;color:#000;font-family:"Times New Roman","Noto Naskh Arabic",serif}
-.times .v{margin-top:4px;font-size:20px;font-weight:600;color:#37080e;font-family:"Times New Roman","Noto Naskh Arabic",serif;text-align:center}
+.times .k{font-size:11px;text-transform:uppercase;color:#000;font-family:"Kufi","Times New Roman",serif}
+.times .v{margin-top:4px;font-size:20px;font-weight:600;color:#37080e;font-family:"Kufi","Times New Roman",serif;text-align:center}
 </style>
 </head>
 <body class="locked">
@@ -501,13 +497,13 @@ ol.rtl li.contents{display:contents}
       <h2 class="h-sec center">معلومات الحفل</h2>
       <p class="center body-txt" style="margin:0 0 14px">بكل الحب والسرور نعلن عن خطوبة أبنائنا</p>
       <div class="center" style="margin:0 0 22px">
-        <div class="script" style="font-size:30px;color:var(--wine)">زياد سمير فاروق</div>
+        <div class="script" style="font-size:clamp(23px,7.2vw,28px);color:var(--wine)">زياد سمير فاروق</div>
         <div class="script" style="font-size:18px;color:var(--gold);margin:2px 0">&amp;</div>
-        <div class="script" style="font-size:30px;color:var(--wine)">سما سامر الشحات</div>
+        <div class="script" style="font-size:clamp(23px,7.2vw,28px);color:var(--wine)">سما سامر الشحات</div>
       </div>
       <div class="orn-line" style="max-width:180px;margin:0 auto 20px"><i></i><span>❦</span><i></i></div>
       <p class="center body-txt" style="margin:0 0 4px;font-size:13px">حفل الخطوبة</p>
-      <p class="center" style="margin:0;font-size:14.5px;color:rgba(55,8,14,.92)">نادي المحامين، كورنيش فلمنج، الإسكندرية</p>
+      <p class="center" style="margin:0;font-size:13px;color:rgba(55,8,14,.92)">نادي المحامين، كورنيش فلمنج، الإسكندرية</p>
       <p class="center body-txt" style="margin:6px 0 0;font-size:13.5px">الخميس ٨:٠٠ مساءً</p>
       </div>
     </div>
@@ -542,7 +538,7 @@ ol.rtl li.contents{display:contents}
         <div class="sep"></div>
         <div class="mo">فبراير<div class="yr">2027</div></div>
       </div>
-      <p class="center" style="margin:14px 0 0;font-family:Amiri,serif;font-weight:700;font-size:16px;color:var(--wine)">العد التنازلي</p>
+      <p class="center" style="margin:14px 0 0;font-family:"Kufi",serif;font-weight:600;font-size:16px;color:var(--wine)">العد التنازلي</p>
       <div class="cd" id="cd">
         <div class="u"><div class="v" id="cd-d">—</div><div class="l">يوم</div></div>
         <div class="dots">:</div>
