@@ -400,6 +400,41 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
 .mapbox img{display:block;width:100%;height:267px;object-fit:cover}
 @media(min-width:768px){.mapbox img{height:418px}}
 .osm-credit{margin:6px 0 0;font-size:11px;color:rgba(245,233,214,.55);letter-spacing:0}
+
+.refdate{display:flex;align-items:center;justify-content:center;gap:9px;color:#37080e;font-family:"Times New Roman","Noto Naskh Arabic",serif;margin:6px 0 0}
+.refdate .rd-day{font-size:57px;line-height:1}
+.refdate .rd-sep{width:1px;height:46px;background:#37080e}
+.refdate .rd-col{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;font-size:17px;text-transform:uppercase;line-height:1.1}
+.cd-h{margin:19px 0 0;text-align:center;font-size:15px;text-transform:uppercase;color:#000;font-family:"Times New Roman","Noto Naskh Arabic",serif;font-weight:700}
+.cd-text{margin:8px 0 0;text-align:center;font-size:15px;font-weight:600;color:#37080e;font-family:"Times New Roman","Noto Naskh Arabic",serif}
+.cd-times{display:flex;align-items:center;justify-content:center;gap:32px;margin:16px 0 0}
+.cd-t{display:flex;flex-direction:column;align-items:center}
+.cd-t .lbl{font-size:11px;text-transform:uppercase;color:#000;font-family:"Times New Roman","Noto Naskh Arabic",serif}
+.cd-t .val{margin-top:4px;font-size:20px;font-weight:600;color:#37080e;font-family:"Times New Roman","Noto Naskh Arabic",serif}
+ol.rtl{position:relative;margin:0 auto;display:grid;width:100%;max-width:460px;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);align-items:center;column-gap:24px;row-gap:32px;font-family:Cairo,Arial,sans-serif;padding:0;list-style:none}
+ol.rtl li.contents{display:contents}
+.rt-time{padding-top:2px;text-align:left;font-size:13px;line-height:1.35;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#000}
+.rt-rail{position:relative;display:flex;align-items:center;justify-content:center;align-self:stretch}
+.rt-line{position:absolute;left:50%;transform:translateX(-50%);width:1px;top:-32px;bottom:-32px;background:rgba(55,8,14,.4)}
+.rt-line.first{top:50%}
+.rt-line.last{bottom:50%}
+.rt-dot{position:relative;display:block;width:10px;height:10px;border-radius:50%;background:#37080e;box-shadow:0 0 0 2px rgba(55,8,14,.13)}
+.rt-lab{padding-top:2px;text-align:start;font-size:13px;line-height:1.35;color:#000}
+@media(min-width:768px){ol.rtl{column-gap:32px;row-gap:40px}.rt-time,.rt-lab{font-size:18px}}
+.ref-footer{position:relative;padding-bottom:17.91cqw;margin-top:10px}
+.ref-footer .rf-decor{position:absolute;inset:0;pointer-events:none;z-index:20;transform:scaleX(-1)}
+.ref-footer .rf-flower{position:absolute;left:78.68%;bottom:-5.32cqw;width:33.79%;animation:mv3Float 5.5s ease-in-out infinite;animation-delay:1s;--mv3-rise:-10px}
+.ref-footer footer{position:relative;z-index:20;display:flex;flex-direction:column;align-items:center;width:100%;padding:0 8.503%;text-align:center}
+.ref-footer .rf-line{margin:0;font-size:11px;line-height:1.5;color:#f5e9d6;font-family:Cairo,Arial,sans-serif;white-space:pre-line}
+@media(min-width:768px){.ref-footer .rf-line{font-size:15px;max-width:560px}}
+.cd{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 0;color:#37080e;font-family:"Times New Roman","Noto Naskh Arabic",serif}
+.cd .u{display:flex;flex-direction:column;align-items:center}
+.cd .v{font-size:26px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums;color:#37080e}
+.cd .l{font-size:11px;text-transform:uppercase;color:#000;margin-top:4px;font-family:"Times New Roman","Noto Naskh Arabic",serif}
+.cd .dots{color:rgba(55,8,14,.5);font-size:20px;line-height:1}
+.times{display:flex;align-items:center;justify-content:center;gap:32px;margin:16px 0 0}
+.times .k{font-size:11px;text-transform:uppercase;color:#000;font-family:"Times New Roman","Noto Naskh Arabic",serif}
+.times .v{margin-top:4px;font-size:20px;font-weight:600;color:#37080e;font-family:"Times New Roman","Noto Naskh Arabic",serif;text-align:center}
 </style>
 </head>
 <body class="locked">
@@ -472,10 +507,6 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
       <p class="center body-txt" style="margin:0 0 4px;font-size:13px">حفل الخطوبة</p>
       <p class="center" style="margin:0;font-size:14.5px;color:rgba(55,8,14,.92)">نادي المحامين، كورنيش فلمنج، الإسكندرية</p>
       <p class="center body-txt" style="margin:6px 0 0;font-size:13.5px">الخميس ٨:٠٠ مساءً</p>
-      <div class="dateblock">
-        <div class="big num">4</div>
-        <div class="sep"></div>
-        <div class="mo">فبراير<div class="yr">2027</div></div>
       </div>
     </div>
   </section>
@@ -546,10 +577,11 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
   <section class="on-cream" style="padding-top:8px">
     <div class="card reveal ref-frame f2" style="padding-bottom:48px">
       <h2 class="h-sec center">برنامج اليوم</h2>
-      <div class="tl">
-        <div class="tl-row"><div class="t">20:00</div><div class="dot"></div><div class="lab">بداية الاحتفال</div></div>
-        <div class="tl-row"><div class="t">23:00</div><div class="dot"></div><div class="lab">ختام الاحتفال</div></div>
-      </div>
+      <ol class="rtl">
+        <li class="contents"><span class="rt-time">20:00</span><span class="rt-rail"><span class="rt-line first"></span><span class="rt-dot"></span></span><span class="rt-lab">استقبال المدعوين</span></li>
+        <li class="contents"><span class="rt-time">20:30</span><span class="rt-rail"><span class="rt-line"></span><span class="rt-dot"></span></span><span class="rt-lab">بداية الاحتفال</span></li>
+        <li class="contents"><span class="rt-time">23:00</span><span class="rt-rail"><span class="rt-line last"></span><span class="rt-dot"></span></span><span class="rt-lab">ختام الاحتفال</span></li>
+      </ol>
     </div>
   </section>
 
@@ -597,11 +629,12 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
     </div>
   </dialog>
 
+  <section class="ref-footer">
+  <div class="rf-decor" aria-hidden="true"><img class="rf-flower" src="img/flower-decoration.webp" alt=""></div>
   <footer>
-    <div class="orn-line" style="max-width:200px"><i></i><span>❦</span><i></i></div>
-    <p class="line">حضوركم سيكون أعظم هدية نتلقاها في يومنا المميز</p>
-    <p class="sig">زياد &amp; سما</p>
+    <p class="rf-line">حضوركم سيكون أعظم هدية نتلقاها في يومنا المميز!</p>
   </footer>
+</section>
 </main>
 
 <div class="rsvp" id="rsvp"><a class="btn" id="rsvpBtn" href="#" target="_blank" rel="noopener">تأكيد الحضور</a></div>
