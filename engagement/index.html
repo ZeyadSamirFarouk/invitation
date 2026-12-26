@@ -251,12 +251,13 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
 .rsvp a{pointer-events:auto}
 
 /* ---------- music ---------- */
-.music{display:none!important;position:fixed;left:14px;bottom:86px;z-index:60;width:38px;height:38px;border-radius:50%;
-  border:1px solid rgba(245,233,214,.4);background:rgba(46,2,1,.72);color:#f5e9d6;display:none;place-items:center;
-  cursor:pointer;backdrop-filter:blur(4px);transition:transform .25s,background .25s}
-.music svg{width:17px;height:17px}
-.music.on{background:rgba(195,145,47,.85);color:#2e0201;border-color:rgba(195,145,47,.9)}
+.music{position:fixed;right:16px;bottom:56px;z-index:60;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:linear-gradient(to bottom right,rgba(245,233,214,.8),#f5e9d6,rgba(245,233,214,.87));box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 0 0 4px rgba(255,255,255,.2);transition:transform .2s ease,box-shadow .2s ease}
+.music svg{width:20px;height:20px;fill:currentColor;stroke:none}
+.music.on{background:linear-gradient(to bottom right,rgba(245,233,214,.9),#f5e9d6);color:#37080e}
+.music:hover{transform:scale(1.1)}
 .music.show{display:grid}
+.mhint{position:fixed;right:16px;bottom:112px;z-index:60;background:rgba(55,8,14,.72);color:#f5e9d6;font-family:Cairo,sans-serif;font-size:12px;padding:7px 12px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity .3s}
+.mhint.show{opacity:1}
 .music.spin svg{animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
@@ -396,8 +397,9 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
 <body class="locked">
 <audio id="bgm" loop preload="auto" playsinline src="https://cdn.chungdoi.com/music/yt-59e28bfc-52e.mp3"></audio>
 <button class="music" id="musicBtn" type="button" aria-label="تشغيل الموسيقى">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
 </button>
+<div class="mhint" id="mHint">انقر لتشغيل الموسيقى</div>
 
 <div class="velvet"></div>
 
@@ -619,7 +621,9 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
     e.stopPropagation();
     if (bgm.paused){ playMusic(); } else { bgm.pause(); }
   });
-  bgm.addEventListener("play", function(){ musicBtn.classList.add("on"); });
+  var mHint = document.getElementById("mHint");
+  setTimeout(function(){ if (mHint && bgm.paused) mHint.classList.add("show"); }, 1800);
+  bgm.addEventListener("play", function(){ musicBtn.classList.add("on"); if (mHint) mHint.classList.remove("show"); });
   bgm.addEventListener("pause", function(){ musicBtn.classList.remove("on"); });
   /* petals: reference ambient-fall */
   (function(){
