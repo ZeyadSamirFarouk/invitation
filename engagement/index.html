@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' fill='%232e0201'/><path d='M12 19s-5.4-3.4-7-6.6A4 4 0 0 1 12 7.6 4 4 0 0 1 19 12.4C17.4 15.6 12 19 12 19z' fill='%23c3912f'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Cairo:wght@200;300;400;600;700&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Cairo:wght@200;300;400;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#2e0201;
@@ -55,10 +55,10 @@ section{position:relative;padding:64px 22px}
 .center{text-align:center}
 
 /* ---------- typography ---------- */
-.h-sec{font-family:Amiri,"Times New Roman",serif;font-weight:700;font-size:25px;line-height:1.5;margin:0 0 18px;letter-spacing:.2px}
+.h-sec{font-family:"Noto Naskh Arabic",Amiri,"Times New Roman",serif;font-weight:700;font-size:26px;line-height:1.65;margin:0 0 18px;letter-spacing:normal}
 .on-dark .h-sec{color:var(--cream-2)}
 .on-cream .h-sec{color:var(--wine)}
-.script{font-family:"Aref Ruqaa",Amiri,serif;font-weight:400;line-height:1.55}
+.script{font-family:"Noto Naskh Arabic",Amiri,serif;font-weight:600;line-height:1.6;letter-spacing:normal}
 .body-txt{font-size:15px;color:rgba(55,8,14,.86)}
 .on-dark .body-txt{color:rgba(245,233,214,.85)}
 .num{font-family:"Cormorant Garamond","Times New Roman",serif;font-weight:400;font-variant-numeric:lining-nums}
@@ -84,8 +84,8 @@ section{position:relative;padding:64px 22px}
 #cover{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 70% at 20% 8%,#57101b 0%,rgba(87,16,27,0) 60%),radial-gradient(100% 60% at 82% 30%,#4d0812 0%,rgba(77,8,18,0) 62%),#2e0201;display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:26px;text-align:center;padding:32px 24px;transition:opacity 1s ease,visibility 1s ease}
 #cover.hide{opacity:0;visibility:hidden;pointer-events:none}
-#cover .kicker{font-size:12px;letter-spacing:.42em;color:rgba(245,233,214,.6);margin:0}
-#cover .names{font-family:"Aref Ruqaa",serif;font-size:clamp(30px,9vw,42px);line-height:1.5;color:var(--cream-2);margin:0}
+#cover .kicker{font-size:13px;letter-spacing:normal;color:rgba(245,233,214,.6);margin:0}
+#cover .names{font-family:"Noto Naskh Arabic",Amiri,serif;font-weight:600;font-size:clamp(30px,9vw,42px);line-height:1.55;color:var(--cream-2);margin:0;letter-spacing:normal}
 #cover .amp{font-family:"Cormorant Garamond",serif;font-size:.62em;color:var(--gold);display:block;line-height:1}
 .env{width:min(74vw,300px);aspect-ratio:1.5/1;position:relative;margin:4px auto 6px;cursor:pointer;
   filter:drop-shadow(0 26px 34px rgba(0,0,0,.55))}
@@ -110,10 +110,10 @@ section{position:relative;padding:64px 22px}
 .seal{position:absolute;left:50%;top:46%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;z-index:4;
   background:radial-gradient(circle at 35% 30%,#e6c078,#c3912f 45%,#8d6520 100%);
   box-shadow:0 6px 16px rgba(0,0,0,.45), inset 0 -2px 6px rgba(0,0,0,.25), inset 0 2px 4px rgba(255,255,255,.5);
-  display:grid;place-items:center;font-family:"Aref Ruqaa",serif;font-size:17px;color:#5a3a0d;
+  display:grid;place-items:center;font-family:"Noto Naskh Arabic",Amiri,serif;font-weight:700;font-size:17px;color:#5a3a0d;
   transition:opacity .45s ease,transform .45s ease}
 .env.letter-out .seal{opacity:0;transform:scale(.7)}
-.env-hint{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);font-size:11px;letter-spacing:.28em;color:rgba(245,233,214,.5)}
+.env-hint{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);font-size:12px;letter-spacing:normal;color:rgba(245,233,214,.5)}
 .btn-open{margin-top:6px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
   padding:11px 34px;border-radius:999px;border:1px solid rgba(195,145,47,.55);
   background:rgba(55,8,14,.72);color:var(--cream-2);font-family:Cairo,sans-serif;font-weight:400;font-size:16px;
@@ -124,10 +124,10 @@ section{position:relative;padding:64px 22px}
 
 /* ---------- hero ---------- */
 .hero{padding:56px 22px 30px;text-align:center}
-.hero .kicker{font-size:12px;letter-spacing:.4em;color:rgba(245,233,214,.62);margin:0 0 16px}
-.hero .names{font-family:"Aref Ruqaa",serif;font-size:clamp(34px,11vw,52px);line-height:1.5;margin:0;color:var(--cream-2)}
+.hero .kicker{font-size:13px;letter-spacing:normal;color:rgba(245,233,214,.62);margin:0 0 16px}
+.hero .names{font-family:"Noto Naskh Arabic",Amiri,serif;font-weight:600;font-size:clamp(34px,11vw,52px);line-height:1.55;margin:0;color:var(--cream-2);letter-spacing:normal}
 .hero .amp{display:block;font-family:"Cormorant Garamond",serif;font-size:.5em;color:var(--gold);line-height:1.1;margin:2px 0}
-.hero .date-line{margin:14px 0 0;font-family:Cairo;font-size:14px;letter-spacing:.16em;color:rgba(245,233,214,.8)}
+.hero .date-line{margin:14px 0 0;font-family:Cairo;font-size:15px;letter-spacing:normal;color:rgba(245,233,214,.8)}
 .rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px auto 0;max-width:260px}
 .rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(195,145,47,.75))}
 .rule i:last-child{background:linear-gradient(270deg,transparent,rgba(195,145,47,.75))}
@@ -150,7 +150,7 @@ section{position:relative;padding:64px 22px}
 .cd{display:flex;justify-content:center;gap:6px;margin:16px 0 6px;direction:rtl}
 .cd .u{min-width:60px;text-align:center}
 .cd .v{font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1.1;color:var(--wine);font-variant-numeric:tabular-nums}
-.cd .l{font-size:10.5px;letter-spacing:.08em;color:rgba(55,8,14,.7);margin-top:2px}
+.cd .l{font-size:11px;letter-spacing:normal;color:rgba(55,8,14,.7);margin-top:2px}
 .cd .dots{align-self:center;color:rgba(55,8,14,.4);font-size:20px;padding-bottom:12px}
 .times{display:flex;justify-content:center;gap:26px;margin:14px 0 0;text-align:center}
 .times .k{font-size:11.5px;color:rgba(55,8,14,.72)}
@@ -170,7 +170,7 @@ section{position:relative;padding:64px 22px}
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 26px;border-radius:999px;
   border:1px solid rgba(55,8,14,.6);background:var(--wine);color:var(--cream-2);text-decoration:none;
-  font-family:Cairo,sans-serif;font-size:14.5px;font-weight:400;letter-spacing:.02em;cursor:pointer;
+  font-family:Cairo,sans-serif;font-size:14.5px;font-weight:400;letter-spacing:normal;cursor:pointer;
   box-shadow:0 8px 20px -10px rgba(55,8,14,.85)}
 .btn.ghost{background:transparent;color:var(--cream-2);border-color:rgba(245,233,214,.45)}
 .btn svg{width:16px;height:16px}
@@ -232,7 +232,7 @@ section{position:relative;padding:64px 22px}
 /* ---------- footer ---------- */
 footer{padding:36px 22px 120px;text-align:center;position:relative;z-index:1}
 footer .line{font-family:"Aref Ruqaa",serif;font-size:17px;line-height:1.9;color:rgba(245,233,214,.92);margin:0 auto;max-width:330px}
-footer .sig{margin-top:18px;font-size:11px;letter-spacing:.3em;color:rgba(245,233,214,.4)}
+footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,233,214,.4)}
 
 /* ---------- sticky rsvp ---------- */
 .rsvp{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
@@ -380,12 +380,6 @@ footer .sig{margin-top:18px;font-size:11px;letter-spacing:.3em;color:rgba(245,23
     <p class="center reveal muted" style="margin:2px 0 0;font-size:13px">الإسكندرية</p>
     <div class="mapbox reveal"><iframe id="map" title="موقع نادي المحامين" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     <div class="center reveal" style="margin-top:16px"><a class="btn ghost" id="dirs" href="#" target="_blank" rel="noopener">↗ الاتجاهات</a></div>
-  </section>
-
-  <!-- ============ DRESS CODE ============ -->
-  <section class="on-dark" style="padding-top:8px">
-    <h2 class="h-sec center reveal">قواعد اللباس</h2>
-    <p class="center reveal" style="margin:0;font-size:13.5px;color:rgba(245,233,214,.72)">تفاصيل اللباس هتتضاف هنا.</p>
   </section>
 
   <!-- ============ CARD 3 : برنامج اليوم ============ -->
