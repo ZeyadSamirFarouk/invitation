@@ -396,6 +396,10 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
 /* gallery stage width to match the reference (295px stage, 250x313 active card at 390px) */
 #stage{width:295px}
 #stage .pcard{width:250px;aspect-ratio:auto}
+.mapbox{border-radius:15px;overflow:hidden}
+.mapbox img{display:block;width:100%;height:267px;object-fit:cover}
+@media(min-width:768px){.mapbox img{height:418px}}
+.osm-credit{margin:6px 0 0;font-size:11px;color:rgba(245,233,214,.55);letter-spacing:0}
 </style>
 </head>
 <body class="locked">
@@ -533,6 +537,8 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
     <h2 class="h-sec center reveal">مكان الاستقبال</h2>
     <p class="center reveal" style="margin:0;font-size:14.5px;color:rgba(245,233,214,.9)">نادي المحامين، كورنيش فلمنج</p>
     <p class="center reveal muted" style="margin:2px 0 0;font-size:13px">الإسكندرية</p>
+    <div class="mapbox reveal"><img src="img/map.jpg" alt="خريطة موقع نادي المحامين على كورنيش فلمنج" width="780" height="534" loading="lazy"></div>
+    <p class="center osm-credit reveal">© OpenStreetMap contributors</p>
     <div class="center reveal" style="margin-top:16px"><a class="btn ghost" id="dirs" href="#" target="_blank" rel="noopener">↗ الاتجاهات</a></div>
   </section>
 
@@ -687,7 +693,7 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
   /* ---- links ---- */
   var waBase = "https://wa.me/" + WA + "?text=";
   document.getElementById("rsvpBtn").href = waBase + encodeURIComponent("أهلاً، أنا هحضر حفل خطوبة زياد و سما إن شاء الله 🤍");
-  document.getElementById("dirs").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(VENUE);
+  document.getElementById("dirs").href = "https://www.google.com/maps/search/?api=1&query=31.24056,29.95571";
   var gcal = "https://calendar.google.com/calendar/render?action=TEMPLATE"
     + "&text=" + encodeURIComponent("حفل خطوبة زياد و سما")
     + "&dates=20270204T180000Z/20270204T210000Z"
