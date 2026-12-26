@@ -653,7 +653,7 @@ ol.rtl li.contents{display:contents}
   var bgm = document.getElementById("bgm"), musicBtn = document.getElementById("musicBtn");
   function playMusic(){
     if (!bgm) return;
-    bgm.volume = 0.55;
+    bgm.volume = 0.5;
     var pr = bgm.play();
     if (pr && pr.catch) pr.catch(function(){});
     setTimeout(function(){ if (bgm.paused && (!bgm.duration || bgm.error)) musicUnavailable(); }, 6000);
