@@ -650,23 +650,39 @@ ol.rtl li.contents{display:contents}
       sealRing = document.getElementById("sealRing"),
       openBtn = document.getElementById("openBtn");
   var opened = false;
-  var bgm = document.getElementById("bgm"), musicBtn = document.getElementById("musicBtn");
+  var bgm = document.getElementById("bgm"), musicBtn = document.getElementById("musicBtn"),
+      mHint = document.getElementById("mHint");
+  /* one audio element, never recreated: src is already in the markup, primed here before any tap */
+  if (bgm){
+    bgm.volume = 0.5;
+    bgm.loop = true;
+    bgm.preload = "auto";
+    try { bgm.load(); } catch (e) {}
+  }
+  function hideHint(){ if (mHint) mHint.classList.remove("show"); }
+  /* file unreachable: no dead control, hide it */
+  function musicUnavailable(){ try { musicBtn.classList.add("off"); if (mHint) mHint.classList.add("off"); } catch (e) {} }
+  /* play blocked by the browser (iOS autoplay): show the control as the way to start it */
+  function musicBlocked(){ try { musicBtn.classList.add("show"); musicBtn.classList.remove("spin","off"); if (mHint) mHint.classList.add("show"); } catch (e) {} }
   function playMusic(){
     if (!bgm) return;
-    bgm.volume = 0.5;
-    var pr = bgm.play();
-    if (pr && pr.catch) pr.catch(function(){});
-    setTimeout(function(){ if (bgm.paused && (!bgm.duration || bgm.error)) musicUnavailable(); }, 6000);
+    var pr = null;
+    try { pr = bgm.play(); } catch (e) { musicBlocked(); return; }
+    if (pr && pr.then){
+      pr.then(function(){ hideHint(); }).catch(function(err){
+        var n = err && err.name;
+        if (n === "AbortError") return;
+        if (n === "NotAllowedError") musicBlocked(); else musicUnavailable();
+      });
+    }
+    setTimeout(function(){ if (bgm.paused && !bgm.currentTime && (!bgm.duration || bgm.error)) musicUnavailable(); }, 6000);
   }
   musicBtn.addEventListener("click", function(e){
     e.stopPropagation();
     if (bgm.paused){ playMusic(); } else { bgm.pause(); }
   });
-  var mHint = document.getElementById("mHint");
-  setTimeout(function(){ if (mHint && bgm.paused) mHint.classList.add("show"); }, 1800);
-  bgm.addEventListener("play", function(){ musicBtn.classList.add("on"); if (mHint) mHint.classList.remove("show"); });
+  bgm.addEventListener("play", function(){ musicBtn.classList.add("on"); hideHint(); });
   bgm.addEventListener("pause", function(){ musicBtn.classList.remove("on"); });
-  function musicUnavailable(){ try { musicBtn.classList.add("off"); if (mHint) mHint.classList.add("off"); } catch (e) {} }
   bgm.addEventListener("error", musicUnavailable);
   bgm.addEventListener("stalled", function(){ setTimeout(function(){ if (bgm.paused && !bgm.duration) musicUnavailable(); }, 8000); });
   /* petals: reference ambient-fall */
@@ -689,7 +705,6 @@ ol.rtl li.contents{display:contents}
   /* opening: seal-break .5s -> card envelope-away .8s -> gate gone at 1.2s (reference timings) */
   function openInvite(){
     if (opened) return; opened = true;
-    playMusic();
     musicBtn.classList.add("show","spin");
     sealBadge.classList.add("breaking");
     sealRing.classList.add("go");
@@ -712,7 +727,8 @@ ol.rtl li.contents{display:contents}
     setTimeout(function(){ gcard.classList.add("open"); }, 400);
     setTimeout(function(){ cover.classList.add("gone"); document.body.classList.remove("locked"); }, 1200);
   }
-  openBtn.addEventListener("click", openInvite);
+  /* the gate tap is the gesture: play() runs first and synchronously, before any animation work */
+  openBtn.addEventListener("click", function(){ playMusic(); openInvite(); });
 
   /* ---- gift panel ---- */
   (function(){
