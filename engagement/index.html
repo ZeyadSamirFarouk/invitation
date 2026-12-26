@@ -533,7 +533,6 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
     <h2 class="h-sec center reveal">مكان الاستقبال</h2>
     <p class="center reveal" style="margin:0;font-size:14.5px;color:rgba(245,233,214,.9)">نادي المحامين، كورنيش فلمنج</p>
     <p class="center reveal muted" style="margin:2px 0 0;font-size:13px">الإسكندرية</p>
-    <div class="mapbox reveal"><iframe id="map" title="موقع نادي المحامين" src="https://maps.google.com/maps?q=%D9%86%D8%A7%D8%AF%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A%D9%86%D8%8C%20%D9%83%D9%88%D8%B1%D9%86%D9%8A%D8%B4%20%D9%81%D9%84%D9%85%D9%86%D8%AC%D8%8C%20%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9&z=15&hl=ar&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     <div class="center reveal" style="margin-top:16px"><a class="btn ghost" id="dirs" href="#" target="_blank" rel="noopener">↗ الاتجاهات</a></div>
   </section>
 
@@ -689,7 +688,6 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
   var waBase = "https://wa.me/" + WA + "?text=";
   document.getElementById("rsvpBtn").href = waBase + encodeURIComponent("أهلاً، أنا هحضر حفل خطوبة زياد و سما إن شاء الله 🤍");
   document.getElementById("dirs").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(VENUE);
-  document.getElementById("map").src = "https://maps.google.com/maps?q=" + encodeURIComponent(VENUE) + "&z=15&hl=ar&output=embed";
   var gcal = "https://calendar.google.com/calendar/render?action=TEMPLATE"
     + "&text=" + encodeURIComponent("حفل خطوبة زياد و سما")
     + "&dates=20270204T180000Z/20270204T210000Z"
