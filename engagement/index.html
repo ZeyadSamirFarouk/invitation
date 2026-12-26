@@ -17,6 +17,9 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' fill='%232e0201'/><path d='M12 19s-5.4-3.4-7-6.6A4 4 0 0 1 12 7.6 4 4 0 0 1 19 12.4C17.4 15.6 12 19 12 19z' fill='%23c3912f'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/paper-tile.webp">
+<link rel="preload" as="image" href="img/flower-decoration.webp">
+<link rel="preload" as="image" href="img/envelope-decoration.webp">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Arabic display Kufi (Kufam, OFL) self-hosted woff2, arabic + latin subsets */
@@ -258,7 +261,7 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ---------- reveal ---------- */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.6,.2,1),transform 1s cubic-bezier(.2,.6,.2,1)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,.6,.2,1),transform .6s cubic-bezier(.2,.6,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
@@ -436,7 +439,7 @@ ol.rtl li.contents{display:contents}
 </style>
 </head>
 <body class="locked">
-<audio id="bgm" loop preload="auto" playsinline src="https://cdn.chungdoi.com/music/yt-9242060c-c98.mp3"></audio>
+<audio id="bgm" loop preload="metadata" playsinline src="https://cdn.chungdoi.com/music/yt-9242060c-c98.mp3"></audio>
 <button class="music" id="musicBtn" type="button" aria-label="تشغيل الموسيقى">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
 </button>
@@ -502,9 +505,7 @@ ol.rtl li.contents{display:contents}
         <div class="script" style="font-size:clamp(23px,7.2vw,28px);color:var(--wine)">سما سامر الشحات</div>
       </div>
       <div class="orn-line" style="max-width:180px;margin:0 auto 20px"><i></i><span>❦</span><i></i></div>
-      <p class="center body-txt" style="margin:0 0 4px;font-size:13px">حفل الخطوبة</p>
-      <p class="center" style="margin:0;font-size:13px;color:rgba(55,8,14,.92)">نادي المحامين، كورنيش فلمنج، الإسكندرية</p>
-      <p class="center body-txt" style="margin:6px 0 0;font-size:13.5px">الخميس ٨:٠٠ مساءً</p>
+      <p class="center body-txt" style="margin:0;font-size:13.5px">الخميس ٨:٠٠ مساءً</p>
       </div>
     </div>
   </section>
@@ -566,15 +567,15 @@ ol.rtl li.contents{display:contents}
     <h2 class="h-sec center reveal">مكان الاستقبال</h2>
     <p class="center reveal" style="margin:0;font-size:14.5px;color:rgba(245,233,214,.9)">نادي المحامين، كورنيش فلمنج</p>
     <p class="center reveal muted" style="margin:2px 0 0;font-size:13px">الإسكندرية</p>
-    <div class="mapbox reveal"><img src="img/map.jpg" alt="خريطة موقع نادي المحامين على كورنيش فلمنج" width="780" height="534" loading="lazy"></div>
+    <div class="mapbox reveal"><img src="img/map.webp" alt="خريطة موقع نادي المحامين على كورنيش فلمنج" width="700" height="479" loading="lazy" decoding="async"></div>
     <p class="center osm-credit reveal">© OpenStreetMap contributors</p>
     <div class="center reveal" style="margin-top:16px"><a class="btn ghost" id="dirs" href="#" target="_blank" rel="noopener">↗ الاتجاهات</a></div>
   </section>
 
   <!-- ============ CARD 3 : برنامج اليوم ============ -->
   <section class="on-cream" style="padding-top:8px">
-    <div class="card reveal ref-frame f2" style="padding-bottom:48px">
-      <h2 class="h-sec center">برنامج اليوم</h2>
+    <div class="card reveal ref-frame f2" style="padding-top:58px;padding-bottom:48px">
+      <h2 class="h-sec center" style="margin:0 0 58px">برنامج اليوم</h2>
       <ol class="rtl">
         <li class="contents"><span class="rt-time">٨:٠٠ م</span><span class="rt-rail"><span class="rt-line first"></span><span class="rt-dot"></span></span><span class="rt-lab">استقبال المدعوين</span></li>
         <li class="contents"><span class="rt-time">٨:٣٠ م</span><span class="rt-rail"><span class="rt-line"></span><span class="rt-dot"></span></span><span class="rt-lab">بداية الاحتفال</span></li>
@@ -611,7 +612,7 @@ ol.rtl li.contents{display:contents}
           <span class="spark s2">&#10022;</span>
           <span class="spark s3">&#10022;</span>
           <span class="spark s4">&#10022;</span>
-          <img class="gift-img gift-bob" src="img/giftbox.webp" alt="صندوق هدايا">
+          <img class="gift-img gift-bob" src="img/giftbox.webp" alt="صندوق هدايا" width="474" height="518" loading="lazy" decoding="async">
           <p class="gift-hint">اضغط للفتح</p>
         </div>
       </button>
@@ -623,12 +624,12 @@ ol.rtl li.contents{display:contents}
       <button class="gift-close" id="giftClose" type="button" aria-label="إغلاق">&times;</button>
       <h3>هدية</h3>
       <p class="sub">لو حابب تهدينا حاجة، ده حساب إنستاباي</p>
-      <img class="gift-qr" src="img/instapay.jpg" alt="كود إنستاباي zeyadfaroukk@instapay">
+      <img class="gift-qr" src="img/instapay.webp" alt="كود إنستاباي zeyadfaroukk@instapay" width="516" height="552" loading="lazy" decoding="async">
     </div>
   </dialog>
 
   <section class="ref-footer">
-  <div class="rf-decor" aria-hidden="true"><img class="rf-flower" src="img/flower-decoration.webp" alt=""></div>
+  <div class="rf-decor" aria-hidden="true"><img class="rf-flower" src="img/flower-decoration.webp" alt="" loading="lazy" decoding="async"></div>
   <footer>
     <p class="rf-line">حضوركم سيكون أعظم هدية نتلقاها في يومنا المميز!</p>
   </footer>
@@ -825,7 +826,7 @@ ol.rtl li.contents{display:contents}
   /* ---- reveal + rsvp ---- */
   var io = new IntersectionObserver(function(es){
     es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
-  }, {threshold:.12});
+  }, {threshold:.05, rootMargin:"0px 0px -6% 0px"});
   [].forEach.call(document.querySelectorAll(".reveal"), function(el){ io.observe(el); });
 
   var rsvp=document.getElementById("rsvp");
