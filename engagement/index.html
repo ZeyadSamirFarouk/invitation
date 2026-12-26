@@ -652,38 +652,66 @@ ol.rtl li.contents{display:contents}
   var bgm = document.getElementById("bgm"), musicBtn = document.getElementById("musicBtn"),
       mHint = document.getElementById("mHint");
   /* one audio element, never recreated: src is already in the markup, primed here before any tap */
+  /* one audio element, a direct child of <body>, never recreated, never inside the gate */
   if (bgm){
     bgm.volume = 0.5;
     bgm.loop = true;
-    bgm.preload = "auto";
-    try { bgm.load(); } catch (e) {}
+    bgm.preload = "metadata";   /* do not pull the 3.5 MB track at page load */
+    try { bgm.setAttribute("playsinline",""); bgm.setAttribute("webkit-playsinline",""); } catch (e) {}
+  }
+  var userPaused = false, wantPlay = false, tapDone = false, lastResume = 0;
+  /* a pause we did not ask for is worth seeing: log who called it */
+  if (bgm && bgm.pause){
+    var _bgmPause = bgm.pause;
+    bgm.pause = function(){ try { console.log("[bgm] pause() called from\n" + (new Error()).stack); } catch (e) {} return _bgmPause.apply(bgm, arguments); };
   }
   function hideHint(){ if (mHint) mHint.classList.remove("show"); }
   /* file unreachable: no dead control, hide it */
   function musicUnavailable(){ try { musicBtn.classList.add("off"); if (mHint) mHint.classList.add("off"); } catch (e) {} }
-  /* play blocked by the browser (iOS autoplay): show the control as the way to start it */
+  /* playback did not start: reveal the control and the hint so a second tap can start it */
   function musicBlocked(){ try { musicBtn.classList.add("show"); musicBtn.classList.remove("spin","off"); if (mHint) mHint.classList.add("show"); } catch (e) {} }
-  function playMusic(){
-    if (!bgm) return;
+  function musicOk(){ try { musicBtn.classList.add("show","on"); musicBtn.classList.remove("off"); } catch (e) {} hideHint(); }
+  function tryPlay(){
     var pr = null;
-    try { pr = bgm.play(); } catch (e) { musicBlocked(); return; }
-    if (pr && pr.then){
-      pr.then(function(){ hideHint(); }).catch(function(err){
-        var n = err && err.name;
-        if (n === "AbortError") return;
-        if (n === "NotAllowedError") musicBlocked(); else musicUnavailable();
-      });
-    }
-    setTimeout(function(){ if (bgm.paused && !bgm.currentTime && (!bgm.duration || bgm.error)) musicUnavailable(); }, 6000);
+    try { pr = bgm.play(); } catch (e) { return false; }
+    if (pr && pr.catch) pr.catch(function(err){ var n = err && err.name; if (n === "AbortError") return; musicBlocked(); });
+    return true;
+  }
+  /* called synchronously from the tap: bgm.play() is the first thing that happens, nothing async before it */
+  function startMusic(){
+    if (!bgm) return;
+    wantPlay = true; userPaused = false;
+    try { bgm.muted = false; } catch (e) {}
+    tryPlay();
+    /* did sound actually start? if currentTime has not moved, turn it into a recoverable state */
+    setTimeout(function(){
+      if (bgm.currentTime > 0.05 && !bgm.paused){ musicOk(); return; }
+      if (!bgm.paused){                       /* reports playing but has not moved: still buffering */
+        setTimeout(function(){ if (bgm.currentTime > 0.05 && !bgm.paused) musicOk(); else musicBlocked(); }, 1600);
+        return;
+      }
+      tryPlay();                              /* paused again: one more attempt, then hand it to the guest */
+      setTimeout(function(){ if (bgm.currentTime > 0.05 && !bgm.paused) musicOk(); else musicBlocked(); }, 600);
+    }, 700);
   }
   musicBtn.addEventListener("click", function(e){
     e.stopPropagation();
-    if (bgm.paused){ playMusic(); } else { bgm.pause(); }
+    if (bgm.paused){ userPaused = false; startMusic(); }
+    else { userPaused = true; wantPlay = false; bgm.pause(); }
   });
-  bgm.addEventListener("play", function(){ musicBtn.classList.add("on"); hideHint(); });
-  bgm.addEventListener("pause", function(){ musicBtn.classList.remove("on"); });
+  bgm.addEventListener("playing", musicOk);
+  bgm.addEventListener("play", function(){ musicBtn.classList.add("on"); });
+  bgm.addEventListener("pause", function(){
+    musicBtn.classList.remove("on");
+    /* a stray pause (audio focus change, in-app browser quirk) gets one guarded resume */
+    if (userPaused || !wantPlay) return;
+    var now = Date.now();
+    if (bgm.currentTime > 0 && now - lastResume > 1500){
+      lastResume = now;
+      setTimeout(function(){ if (bgm.paused && wantPlay && !userPaused) tryPlay(); }, 250);
+    }
+  });
   bgm.addEventListener("error", musicUnavailable);
-  bgm.addEventListener("stalled", function(){ setTimeout(function(){ if (bgm.paused && !bgm.duration) musicUnavailable(); }, 8000); });
   /* petals: reference ambient-fall */
   (function(){
     var host = document.getElementById("petals");
@@ -727,7 +755,12 @@ ol.rtl li.contents{display:contents}
     setTimeout(function(){ cover.classList.add("gone"); document.body.classList.remove("locked"); }, 1200);
   }
   /* the gate tap is the gesture: play() runs first and synchronously, before any animation work */
-  openBtn.addEventListener("click", function(){ playMusic(); openInvite(); });
+  /* the gate tap is the gesture: startMusic() runs first and synchronously, before any animation work.
+     pointerdown/touchstart fire before click on Android, so the play() is inside the earliest gesture there is. */
+  function gateTap(){ if (tapDone) return; tapDone = true; startMusic(); }
+  openBtn.addEventListener("pointerdown", gateTap);
+  openBtn.addEventListener("touchstart", gateTap, {passive:true});
+  openBtn.addEventListener("click", function(){ gateTap(); openInvite(); });
 
   /* ---- gift panel ---- */
   (function(){
