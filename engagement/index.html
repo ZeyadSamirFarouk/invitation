@@ -658,6 +658,7 @@ ol.rtl li.contents{display:contents}
     bgm.volume = 0.55;
     var pr = bgm.play();
     if (pr && pr.catch) pr.catch(function(){});
+    setTimeout(function(){ if (bgm.paused && (!bgm.duration || bgm.error)) musicUnavailable(); }, 6000);
   }
   musicBtn.addEventListener("click", function(e){
     e.stopPropagation();
@@ -667,6 +668,9 @@ ol.rtl li.contents{display:contents}
   setTimeout(function(){ if (mHint && bgm.paused) mHint.classList.add("show"); }, 1800);
   bgm.addEventListener("play", function(){ musicBtn.classList.add("on"); if (mHint) mHint.classList.remove("show"); });
   bgm.addEventListener("pause", function(){ musicBtn.classList.remove("on"); });
+  function musicUnavailable(){ try { musicBtn.style.display = "none"; if (mHint) mHint.style.display = "none"; } catch (e) {} }
+  bgm.addEventListener("error", musicUnavailable);
+  bgm.addEventListener("stalled", function(){ setTimeout(function(){ if (bgm.paused && !bgm.duration) musicUnavailable(); }, 8000); });
   /* petals: reference ambient-fall */
   (function(){
     var host = document.getElementById("petals");
@@ -852,17 +856,24 @@ ol.rtl li.contents{display:contents}
     const q = query(collection(db, "wishes"), orderBy("createdAt", "desc"), limit(100));
     onSnapshot(q, snap => {
       if (snap.empty) { listEl.innerHTML = EMPTY; return; }
-      listEl.innerHTML = snap.docs.map(d => {
+      listEl.textContent = "";
+      snap.docs.forEach(d => {
         const w = d.data();
-        return '<div class="wish"><div class="who"><b>' + esc(w.name || "") + '</b><span>' + esc(when(w.createdAt)) +
-               '</span></div><p>' + esc(w.message || "") + '</p></div>';
-      }).join("");
+        const item = document.createElement("div"); item.className = "wish";
+        const who = document.createElement("div"); who.className = "who";
+        const nm = document.createElement("b"); nm.textContent = String(w.name || "");
+        const dt = document.createElement("span"); dt.textContent = String(when(w.createdAt));
+        who.appendChild(nm); who.appendChild(dt);
+        const body = document.createElement("p"); body.textContent = String(w.message || "");
+        item.appendChild(who); item.appendChild(body);
+        listEl.appendChild(item);
+      });
     }, err => { console.error("wishes read", err); });
   }
 
   formEl.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const name = nameEl.value.trim(), message = msgEl.value.trim();
+    const name = nameEl.value.trim().slice(0, 40), message = msgEl.value.trim().slice(0, 280);
     if (!name || !message || !db) return;
     btnEl.disabled = true;
     const label = btnEl.textContent;
