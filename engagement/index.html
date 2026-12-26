@@ -761,6 +761,18 @@ ol.rtl li.contents{display:contents}
   openBtn.addEventListener("pointerdown", gateTap);
   openBtn.addEventListener("touchstart", gateTap, {passive:true});
   openBtn.addEventListener("click", function(){ gateTap(); openInvite(); });
+  /* the hint is a way in too: tapping it starts the track */
+  if (mHint) mHint.addEventListener("click", function(){ userPaused = false; startMusic(); });
+  /* if the gate tap carried no activation on some browser, the next gesture anywhere retries a few times */
+  (function(){
+    var tries = 0;
+    function retry(){
+      if (!tapDone || !bgm || userPaused || tries > 3) return;
+      if (bgm.paused && bgm.currentTime < 0.05){ tries++; startMusic(); }
+    }
+    document.addEventListener("pointerdown", retry, true);
+    document.addEventListener("touchstart", retry, {capture:true, passive:true});
+  })();
 
   /* ---- gift panel ---- */
   (function(){
