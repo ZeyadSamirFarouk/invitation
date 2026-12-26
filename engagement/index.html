@@ -566,18 +566,9 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
   },{passive:true});
   gset(0);
 
-  /* ---- guestbook -> whatsapp ---- */
+  /* ---- guestbook: counter only, saving is handled by the Firestore module ---- */
   var msg=document.getElementById("gb-msg"), cnt=document.getElementById("cnt");
-  var arDigits="٠١٢٣٤٥٦٧٨٩";
   msg.addEventListener("input", function(){ cnt.textContent = String(msg.value.length); });
-  document.getElementById("gb").addEventListener("submit", function(e){
-    e.preventDefault();
-    var name=document.getElementById("gb-name").value.trim();
-    var body=msg.value.trim();
-    if(!name||!body) return;
-    var text = "تهنئة من " + name + ":\n" + body;
-    window.open(waBase + encodeURIComponent(text), "_blank");
-  });
 
   /* ---- reveal + rsvp ---- */
   var io = new IntersectionObserver(function(es){
@@ -590,6 +581,83 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
     if (window.scrollY > 420) rsvp.classList.add("show"); else rsvp.classList.remove("show");
   }, {passive:true});
 })();
+</script>
+
+<script type="module">
+  // Wishes storage: Firebase Firestore (public web config, protected by security rules)
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyB4Q-zeImi-dDJ0auKGcO9zOU7X_PZpAwg",
+    authDomain: "engagement-wishes.firebaseapp.com",
+    projectId: "engagement-wishes",
+    storageBucket: "engagement-wishes.firebasestorage.app",
+    messagingSenderId: "920993472117",
+    appId: "1:920993472117:web:695c4457863db4adbfe23c"
+  };
+
+  const listEl = document.getElementById("wishes");
+  const formEl = document.getElementById("gb");
+  const nameEl = document.getElementById("gb-name");
+  const msgEl = document.getElementById("gb-msg");
+  const btnEl = formEl.querySelector('button[type="submit"]');
+  const EMPTY = '<div class="empty">لسه مفيش تهنئات… كن أول واحد يبارك</div>';
+
+  let db = null;
+  try {
+    const app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+  } catch (e) { console.error("firebase init", e); }
+
+  function esc(t){ return String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  function when(ts){
+    try {
+      const d = ts && ts.toDate ? ts.toDate() : null;
+      if (!d) return "";
+      return d.toLocaleDateString("ar-EG", { day: "numeric", month: "long" });
+    } catch (e) { return ""; }
+  }
+
+  if (db) {
+    const q = query(collection(db, "wishes"), orderBy("createdAt", "desc"), limit(100));
+    onSnapshot(q, snap => {
+      if (snap.empty) { listEl.innerHTML = EMPTY; return; }
+      listEl.innerHTML = snap.docs.map(d => {
+        const w = d.data();
+        return '<div class="wish"><div class="who"><b>' + esc(w.name || "") + '</b><span>' + esc(when(w.createdAt)) +
+               '</span></div><p>' + esc(w.message || "") + '</p></div>';
+      }).join("");
+    }, err => { console.error("wishes read", err); });
+  }
+
+  formEl.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = nameEl.value.trim(), message = msgEl.value.trim();
+    if (!name || !message || !db) return;
+    btnEl.disabled = true;
+    const label = btnEl.textContent;
+    btnEl.textContent = "بنجهّز…";
+    try {
+      await addDoc(collection(db, "wishes"), { name, message, createdAt: serverTimestamp() });
+      nameEl.value = ""; msgEl.value = "";
+      document.getElementById("cnt").textContent = "0";
+      btnEl.textContent = "تم ✓";
+      setTimeout(() => { btnEl.textContent = label; }, 1800);
+    } catch (err) {
+      console.error("wishes write", err);
+      // fallback so a wish is never lost: send it to WhatsApp instead
+      try {
+        const wa = (window.waBase || "https://wa.me/201029100044?text=") + encodeURIComponent("تهنئة من " + name + ":\n" + message);
+        window.open(wa, "_blank");
+      } catch (e) {}
+      btnEl.textContent = "تم ✓";
+      setTimeout(() => { btnEl.textContent = label; }, 1800);
+    } finally {
+      btnEl.disabled = false;
+    }
+  });
 </script>
 </body>
 </html>
