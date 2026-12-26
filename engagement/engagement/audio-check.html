@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>فحص الصوت</title>
+</head>
+<body style="margin:16px;font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;background:#fff;color:#000">
+
+<p style="font-size:22px;font-weight:700;margin:0 0 16px">صور الشاشة دي وابعتها.</p>
+
+<button id="b1" type="button" style="display:block;width:100%;font-size:20px;font-weight:700;padding:22px 12px;margin:0 0 12px">تشغيل من السيرفر الخارجي</button>
+<button id="b2" type="button" style="display:block;width:100%;font-size:20px;font-weight:700;padding:22px 12px;margin:0 0 12px">تشغيل من نفس الموقع</button>
+<button id="b3" type="button" style="display:block;width:100%;font-size:20px;font-weight:700;padding:22px 12px;margin:0 0 12px">تشغيل بصيغة أخرى</button>
+<button id="b4" type="button" style="display:block;width:100%;font-size:20px;font-weight:700;padding:22px 12px;margin:0 0 12px">تشغيل بمستوى ٥٠٪ زي صفحة الدعوة</button>
+<p style="font-size:15px;margin:0 0 14px">التلاتة اللي فوق بيشتغلوا على مستوى ١٠٠٪. الرابع بيشتغل على ٥٠٪، وهو نفس اللي بتعمله صفحة الدعوة.</p>
+
+<audio id="a" preload="none"></audio>
+
+<p style="font-size:17px;font-weight:700;margin:18px 0 6px">آخر محاولة</p>
+<p id="last" style="font-size:16px;margin:0 0 14px">—</p>
+
+<p style="font-size:17px;font-weight:700;margin:0 0 6px">الحالة الآن</p>
+<pre id="status" style="direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;font-size:14px;line-height:1.5;background:#f0f0f0;padding:10px;margin:0 0 14px;border:1px solid #ccc">…</pre>
+
+<p style="font-size:17px;font-weight:700;margin:0 0 6px">الأحداث</p>
+<pre id="log" style="direction:ltr;text-align:left;white-space:pre-wrap;font-size:13px;line-height:1.45;background:#f0f0f0;padding:10px;margin:0 0 14px;border:1px solid #ccc">…</pre>
+
+<p style="font-size:17px;font-weight:700;margin:0 0 6px">قياس الوصول للملف من عنصر صوت</p>
+<pre id="probed" style="direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;font-size:13px;line-height:1.45;background:#f0f0f0;padding:10px;margin:0 0 14px;border:1px solid #ccc">…</pre>
+<audio id="probe" preload="auto"></audio>
+
+<p style="font-size:17px;font-weight:700;margin:0 0 6px">fetch على ملف السيرفر الخارجي</p>
+<pre id="fetched" style="direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;font-size:13px;line-height:1.45;background:#f0f0f0;padding:10px;margin:0;border:1px solid #ccc">…</pre>
+
+<script>
+(function(){
+  var CDN = "https://cdn.chungdoi.com/music/yt-9242060c-c98.mp3";
+  var SAME = "audio-check-a.mp3";
+  var OTHER = "audio-check-b.m4a";
+  var a = document.getElementById("a");
+  var statusEl = document.getElementById("status");
+  var logEl = document.getElementById("log");
+  var lastEl = document.getElementById("last");
+  var fetchedEl = document.getElementById("fetched");
+  var logLines = [];
+
+  function log(line){
+    var t = new Date().toISOString().slice(11,23);
+    logLines.push(t + "  " + line);
+    if (logLines.length > 14) logLines.shift();
+    logEl.textContent = logLines.join("\n");
+  }
+  function paint(){
+    var ua = navigator.userActivation || {};
+    statusEl.textContent =
+      "userAgent: " + navigator.userAgent + "\n" +
+      "currentSrc: " + (a.currentSrc || "(none)") + "\n" +
+      "readyState: " + a.readyState + "   networkState: " + a.networkState + "\n" +
+      "paused: " + a.paused + "   muted: " + a.muted + "   volume: " + a.volume + "\n" +
+      "currentTime: " + (a.currentTime ? a.currentTime.toFixed(2) : "0") + "   duration: " + (isNaN(a.duration) ? "NaN" : a.duration) + "\n" +
+      "error: " + (a.error ? a.error.code + " — " + a.error.message : "none") + "\n" +
+      "userActivation: isActive=" + ua.isActive + "  hasBeenActive=" + ua.hasBeenActive + "\n" +
+      "canPlayType mp3: " + (a.canPlayType("audio/mpeg") || "''") + "   mp4/aac: " + (a.canPlayType('audio/mp4; codecs="mp4a.40.2"') || "''");
+  }
+  ["play","playing","pause","waiting","stalled","suspend","error","loadedmetadata","canplay","canplaythrough","ended","volumechange","ratechange"]
+    .forEach(function(ev){ a.addEventListener(ev, function(){ log(ev + "  t=" + a.currentTime.toFixed(2) + "  paused=" + a.paused); paint(); }); });
+
+  function attempt(label, src){
+    var ua = navigator.userActivation || {};
+    var active = ua.isActive;
+    lastEl.textContent = label + " — بدأ";
+    log("== " + label + "  isActive=" + active);
+    try { a.pause(); } catch (e) {}
+    a.src = src;
+    var pr;
+    try { pr = a.play(); }
+    catch (e) {
+      lastEl.textContent = label + " — play() رمى استثناء: " + (e && e.name) + " — " + (e && e.message);
+      log("THROW " + (e && e.name) + " — " + (e && e.message));
+      paint(); return;
+    }
+    if (pr && pr.then){
+      pr.then(function(){
+        lastEl.textContent = label + " — play() نجحت (isActive=" + active + ")";
+        log("play() resolved");
+        paint();
+      }).catch(function(err){
+        lastEl.textContent = label + " — play() اترفضت: " + (err && err.name) + " — " + (err && err.message) + " (isActive=" + active + ")";
+        log("REJECT " + (err && err.name) + " — " + (err && err.message));
+        paint();
+      });
+    } else {
+      lastEl.textContent = label + " — play() من غير promise (isActive=" + active + ")";
+    }
+    paint();
+  }
+
+  document.getElementById("b1").addEventListener("click", function(){ attempt("السيرفر الخارجي", CDN); });
+  document.getElementById("b2").addEventListener("click", function(){ attempt("نفس الموقع", SAME); });
+  document.getElementById("b3").addEventListener("click", function(){ attempt("صيغة أخرى", OTHER); });
+  document.getElementById("b4").addEventListener("click", function(){ a.volume = 0.5; attempt("نفس السيرفر بمستوى ٥٠٪", CDN); });
+
+  setInterval(paint, 400);
+  paint();
+
+  (function(){
+    var started = Date.now();
+    var out = [];
+    function show(){ fetchedEl.textContent = out.join("\n"); }
+    out.push("fetch (cors) " + CDN);
+    if (typeof fetch !== "function"){ out.push("fetch غير متاح في هذا المتصفح"); show(); return; }
+    show();
+    fetch(CDN, {method:"GET", headers:{"Range":"bytes=0-1"}})
+      .then(function(r){
+        out.push("status: " + r.status + " " + r.statusText);
+        out.push("type: " + (r.type || ""));
+        out.push("content-type: " + r.headers.get("content-type"));
+        out.push("content-length: " + r.headers.get("content-length"));
+        out.push("content-range: " + r.headers.get("content-range"));
+        out.push("server: " + r.headers.get("server"));
+        out.push("cf-cache-status: " + r.headers.get("cf-cache-status"));
+        out.push("elapsed ms: " + (Date.now() - started));
+        show();
+      })
+      .catch(function(e){
+        out.push("FETCH BLOCKED: " + (e && e.name) + " — " + (e && e.message));
+        out.push("(لو الرسالة Failed to fetch فده منع CORS من المتصفح، مش دليل إن السيرفر رافض. القياس اللي تحت هو اللي يهم)");
+        out.push("elapsed ms: " + (Date.now() - started));
+        show();
+        var t2 = Date.now();
+        fetch(CDN, {mode:"no-cors"}).then(function(r){
+          out.push("fetch (no-cors) type: " + r.type + "  status: " + r.status + "  elapsed ms: " + (Date.now() - t2));
+          show();
+        }).catch(function(e2){
+          out.push("fetch (no-cors) FAILED: " + (e2 && e2.name) + " — " + (e2 && e2.message));
+          show();
+        });
+      });
+  })();
+
+  /* does the file actually arrive at this device? measured with a media element, which CORS does not block */
+  (function(){
+    var probe = document.getElementById("probe");
+    var probeEl = document.getElementById("probed");
+    var lines = [];
+    function show(){ probeEl.textContent = lines.join("\n"); }
+    ["loadstart","progress","suspend","stalled","loadedmetadata","canplay","canplaythrough","error","abort","emptied"]
+      .forEach(function(ev){ probe.addEventListener(ev, function(){ lines.push(ev + "  rs=" + probe.readyState + "  ns=" + probe.networkState); show(); }); });
+    probe.src = CDN;
+    show();
+    setTimeout(function(){
+      var b = probe.buffered;
+      lines.push("--- بعد 4 ثواني ---");
+      lines.push("readyState: " + probe.readyState + "   networkState: " + probe.networkState);
+      lines.push("duration: " + (isNaN(probe.duration) ? "NaN" : probe.duration));
+      lines.push("buffered ranges: " + b.length + (b.length ? ("   buffered end: " + b.end(b.length-1).toFixed(2) + "s") : ""));
+      lines.push("error: " + (probe.error ? probe.error.code + " — " + probe.error.message : "none"));
+      show();
+    }, 4000);
+  })();
+})();
+</script>
+</body>
+</html>
