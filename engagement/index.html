@@ -659,7 +659,7 @@ ol.rtl li.contents{display:contents}
     bgm.preload = "metadata";   /* do not pull the 3.5 MB track at page load */
     try { bgm.setAttribute("playsinline",""); bgm.setAttribute("webkit-playsinline",""); } catch (e) {}
   }
-  var userPaused = false, wantPlay = false, tapDone = false, lastResume = 0;
+  var userPaused = false, wantPlay = false, tapDone = false, lastResume = 0, started = false, lastAttempt = 0;
   /* a pause we did not ask for is worth seeing: log who called it */
   if (bgm && bgm.pause){
     var _bgmPause = bgm.pause;
@@ -670,7 +670,7 @@ ol.rtl li.contents{display:contents}
   function musicUnavailable(){ try { musicBtn.classList.add("off"); if (mHint) mHint.classList.add("off"); } catch (e) {} }
   /* playback did not start: reveal the control and the hint so a second tap can start it */
   function musicBlocked(){ try { musicBtn.classList.add("show"); musicBtn.classList.remove("spin","off"); if (mHint) mHint.classList.add("show"); } catch (e) {} }
-  function musicOk(){ try { musicBtn.classList.add("show","on"); musicBtn.classList.remove("off"); } catch (e) {} hideHint(); }
+  function musicOk(){ started = true; disarmMusic(); try { musicBtn.classList.add("show","on"); musicBtn.classList.remove("off"); } catch (e) {} hideHint(); }
   function tryPlay(){
     var pr = null;
     try { pr = bgm.play(); } catch (e) { return false; }
@@ -680,6 +680,10 @@ ol.rtl li.contents{display:contents}
   /* called synchronously from the tap: bgm.play() is the first thing that happens, nothing async before it */
   function startMusic(){
     if (!bgm) return;
+    if (started && !bgm.paused && bgm.currentTime > 0) return;   /* already playing: never restart from zero */
+    var now = Date.now();
+    if (now - lastAttempt < 250) return;                          /* one attempt per gesture */
+    lastAttempt = now;
     wantPlay = true; userPaused = false;
     try { bgm.muted = false; } catch (e) {}
     tryPlay();
@@ -763,16 +767,25 @@ ol.rtl li.contents{display:contents}
   openBtn.addEventListener("click", function(){ gateTap(); openInvite(); });
   /* the hint is a way in too: tapping it starts the track */
   if (mHint) mHint.addEventListener("click", function(){ userPaused = false; startMusic(); });
-  /* if the gate tap carried no activation on some browser, the next gesture anywhere retries a few times */
-  (function(){
-    var tries = 0;
-    function retry(){
-      if (!tapDone || !bgm || userPaused || tries > 3) return;
-      if (bgm.paused && bgm.currentTime < 0.05){ tries++; startMusic(); }
-    }
-    document.addEventListener("pointerdown", retry, true);
-    document.addEventListener("touchstart", retry, {capture:true, passive:true});
-  })();
+  /* The first gesture of any kind anywhere starts the music, and the listeners are removed the moment it plays.
+     Passive capture listeners only: they never preventDefault or stopPropagation, so the gate behaves exactly as before. */
+  var armed = false;
+  function armedStart(){ if (started) { disarmMusic(); return; } startMusic(); }
+  function armMusic(){
+    if (armed || !bgm) return; armed = true;
+    document.addEventListener("pointerdown", armedStart, {capture:true, passive:true});
+    document.addEventListener("touchstart", armedStart, {capture:true, passive:true});
+    document.addEventListener("keydown", armedStart, {capture:true, passive:true});
+    window.addEventListener("scroll", armedStart, {capture:true, passive:true});
+  }
+  function disarmMusic(){
+    if (!armed) return; armed = false;
+    document.removeEventListener("pointerdown", armedStart, true);
+    document.removeEventListener("touchstart", armedStart, true);
+    document.removeEventListener("keydown", armedStart, true);
+    window.removeEventListener("scroll", armedStart, true);
+  }
+  armMusic();
 
   /* ---- gift panel ---- */
   (function(){
