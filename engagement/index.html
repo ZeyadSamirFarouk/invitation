@@ -652,95 +652,43 @@ ol.rtl li.contents{display:contents}
   var bgm = document.getElementById("bgm"), musicBtn = document.getElementById("musicBtn"),
       mHint = document.getElementById("mHint");
   /* one audio element, never recreated: src is already in the markup, primed here before any tap */
-  /* one audio element, a direct child of <body>, never recreated, never inside the gate */
+  /* music: one <audio> in <body>, src written once in the markup, preload="none".
+     The gesture handler calls play() and nothing else. No priming, no retries, no state machine. */
   if (bgm){
     bgm.volume = 0.5;
     bgm.loop = true;
-    bgm.preload = "metadata";   /* do not pull the 3.5 MB track at page load */
-    bgm.muted = true;           /* muted autoplay is allowed everywhere: the track runs silently until the first gesture */
-    try { bgm.setAttribute("playsinline",""); bgm.setAttribute("webkit-playsinline",""); bgm.setAttribute("x-webkit-airplay","deny"); } catch (e) {}
+    bgm.preload = "none";
+    try { bgm.setAttribute("playsinline",""); bgm.setAttribute("webkit-playsinline",""); } catch (e) {}
   }
-  var userPaused = false, wantPlay = false, tapDone = false, lastResume = 0, started = false, lastAttempt = 0;
-  /* a pause we did not ask for is worth seeing: log who called it */
-  if (bgm && bgm.pause){
-    var _bgmPause = bgm.pause;
-    bgm.pause = function(){ try { console.log("[bgm] pause() called from\n" + (new Error()).stack); } catch (e) {} return _bgmPause.apply(bgm, arguments); };
-  }
-  function hideHint(){ if (mHint) mHint.classList.remove("show"); }
-  /* file unreachable: no dead control, hide it */
-  function musicUnavailable(){ try { musicBtn.classList.add("off"); if (mHint) mHint.classList.add("off"); } catch (e) {} }
-  /* playback did not start: reveal the control and the hint so a second tap can start it */
-  function musicBlocked(){ try { musicBtn.classList.add("show"); musicBtn.classList.remove("spin","off"); if (mHint) mHint.classList.add("show"); } catch (e) {} }
-  function musicOk(){ started = true; disarmMusic(); try { musicBtn.classList.add("show","on"); musicBtn.classList.remove("off"); } catch (e) {} hideHint(); }
-  function tryPlay(){
-    var pr = null;
-    try { pr = bgm.play(); } catch (e) { return false; }
-    if (pr && pr.catch) pr.catch(function(err){ var n = err && err.name; if (n === "AbortError") return; musicBlocked(); });
-    return true;
-  }
-  /* called synchronously from the tap: bgm.play() is the first thing that happens, nothing async before it */
-  function startMusic(){
+  /* the control is the manual way in: on screen from the start, and "on" only when sound is really audible */
+  function bgmAudible(){ return !!bgm && !bgm.paused && !bgm.muted && bgm.currentTime > 0.25; }
+  function bgmUi(){
     if (!bgm) return;
-    if (started && !bgm.paused && bgm.currentTime > 0) return;   /* already playing: never restart from zero */
-    var now = Date.now();
-    if (now - lastAttempt < 250) return;                          /* one attempt per gesture */
-    lastAttempt = now;
-    wantPlay = true; userPaused = false;
-    try { bgm.muted = false; } catch (e) {}
-    tryPlay();
-    /* did sound actually start? if currentTime has not moved, turn it into a recoverable state */
-    setTimeout(function(){
-      if (bgm.currentTime > 0.05 && !bgm.paused){ musicOk(); return; }
-      if (!bgm.paused){                       /* reports playing but has not moved: still buffering */
-        setTimeout(function(){ if (bgm.currentTime > 0.05 && !bgm.paused) musicOk(); else musicBlocked(); }, 1600);
-        return;
-      }
-      tryPlay();                              /* paused again: one more attempt, then hand it to the guest */
-      setTimeout(function(){ if (bgm.currentTime > 0.05 && !bgm.paused) musicOk(); else musicBlocked(); }, 600);
-    }, 700);
-  }
-
-  /* muted autoplay: the song is already running when the guest first touches the page */
-  var primeTries = 0;
-  function primeMuted(){
-    if (!bgm || started || !bgm.paused) return;
-    try { bgm.muted = true; } catch (e) {}
-    var pr = bgm.play();
-    if (pr && pr.catch) pr.catch(function(){
-      /* Chrome can refuse the very first muted attempt made while the page is still settling: retry twice */
-      primeTries++;
-      if (primeTries < 3) setTimeout(primeMuted, primeTries === 1 ? 700 : 1400);
-    });
-  }
-  /* the first gesture of any kind: unmute in place, same position, or start it if it never got going */
-  function unmute(){
-    if (!bgm) return;
-    if (started && !bgm.paused && !bgm.muted) return;
-    try { bgm.muted = false; } catch (e) {}
-    if (bgm.paused){ startMusic(); return; }
-    setTimeout(function(){
-      if (bgm.paused || bgm.currentTime < 0.02) startMusic(); else musicOk();
-    }, 120);
-  }
-  musicBtn.addEventListener("click", function(e){
-    e.stopPropagation();
-    if (bgm.paused){ userPaused = false; startMusic(); }
-    else { userPaused = true; wantPlay = false; bgm.pause(); }
-  });
-  /* a muted run is not "music on": the control must keep telling the truth */
-  bgm.addEventListener("playing", function(){ if (!bgm.muted) musicOk(); });
-  bgm.addEventListener("play", function(){ if (!bgm.muted) musicBtn.classList.add("on"); });
-  bgm.addEventListener("pause", function(){
-    musicBtn.classList.remove("on");
-    /* a stray pause (audio focus change, in-app browser quirk) gets one guarded resume */
-    if (userPaused || !wantPlay) return;
-    var now = Date.now();
-    if (bgm.currentTime > 0 && now - lastResume > 1500){
-      lastResume = now;
-      setTimeout(function(){ if (bgm.paused && wantPlay && !userPaused) tryPlay(); }, 250);
+    if (bgmAudible()){
+      musicBtn.classList.add("on","show"); musicBtn.classList.remove("spin","off");
+      if (mHint) mHint.classList.remove("show");
+    } else {
+      musicBtn.classList.remove("on"); musicBtn.classList.add("show");
     }
+  }
+  /* play() is the first statement of the gesture, nothing async before it, nothing wrapped around it */
+  function tapPlay(){
+    if (!bgm) return;
+    try { bgm.play(); } catch (e) {}
+    setTimeout(function(){
+      bgmUi();
+      if (!bgmAudible() && mHint) mHint.classList.add("show");
+    }, 1200);
+  }
+  if (musicBtn) musicBtn.classList.add("show");
+  if (bgm) setInterval(bgmUi, 700);
+  if (musicBtn) musicBtn.addEventListener("click", function(e){
+    e.stopPropagation();
+    if (!bgm) return;
+    if (bgm.paused) tapPlay(); else bgm.pause();
   });
-  bgm.addEventListener("error", musicUnavailable);
+  if (mHint) mHint.addEventListener("click", tapPlay);
+  if (bgm) bgm.addEventListener("error", function(){ musicBtn.classList.add("off"); if (mHint) mHint.classList.add("off"); });
   /* petals: reference ambient-fall */
   (function(){
     var host = document.getElementById("petals");
@@ -783,37 +731,22 @@ ol.rtl li.contents{display:contents}
     setTimeout(function(){ gcard.classList.add("open"); }, 400);
     setTimeout(function(){ cover.classList.add("gone"); document.body.classList.remove("locked"); }, 1200);
   }
-  /* the gate tap is the gesture: play() runs first and synchronously, before any animation work */
-  /* the gate tap is the gesture: startMusic() runs first and synchronously, before any animation work.
-     pointerdown/touchstart fire before click on Android, so the play() is inside the earliest gesture there is. */
-  function gateTap(){ if (tapDone) return; tapDone = true; unmute(); }
-  openBtn.addEventListener("pointerdown", gateTap);
-  openBtn.addEventListener("touchstart", gateTap, {passive:true});
-  openBtn.addEventListener("click", function(){ gateTap(); openInvite(); });
-  /* the hint is a way in too: tapping it starts the track */
-  if (mHint) mHint.addEventListener("click", function(){ userPaused = false; startMusic(); });
-  /* The first gesture of any kind anywhere starts the music, and the listeners are removed the moment it plays.
-     Passive capture listeners only: they never preventDefault or stopPropagation, so the gate behaves exactly as before. */
-  var armed = false;
-  function armedStart(){ if (started && !bgm.muted) { disarmMusic(); return; } unmute(); }
-  function armMusic(){
-    if (armed || !bgm) return; armed = true;
-    document.addEventListener("pointerdown", armedStart, {capture:true, passive:true});
-    document.addEventListener("touchstart", armedStart, {capture:true, passive:true});
-    document.addEventListener("keydown", armedStart, {capture:true, passive:true});
-    window.addEventListener("scroll", armedStart, {capture:true, passive:true});
+  /* the gate tap is the gesture: play() is the first thing the handler does, before any animation work */
+  openBtn.addEventListener("pointerdown", tapPlay);
+  openBtn.addEventListener("touchstart", tapPlay, {passive:true});
+  openBtn.addEventListener("click", function(){ tapPlay(); openInvite(); });
+  /* the first touch, key or scroll anywhere does the same, once; passive, never stopping or delaying the gate */
+  function firstGesture(){
+    document.removeEventListener("pointerdown", firstGesture, true);
+    document.removeEventListener("touchstart", firstGesture, true);
+    document.removeEventListener("keydown", firstGesture, true);
+    window.removeEventListener("scroll", firstGesture, true);
+    tapPlay();
   }
-  function disarmMusic(){
-    if (!armed) return; armed = false;
-    document.removeEventListener("pointerdown", armedStart, true);
-    document.removeEventListener("touchstart", armedStart, true);
-    document.removeEventListener("keydown", armedStart, true);
-    window.removeEventListener("scroll", armedStart, true);
-  }
-  armMusic();
-  /* start the silent run after the entrance has loaded, so it does not compete with the images */
-  if (document.readyState === "complete") setTimeout(primeMuted, 300);
-  else window.addEventListener("load", function(){ setTimeout(primeMuted, 300); });
+  document.addEventListener("pointerdown", firstGesture, true);
+  document.addEventListener("touchstart", firstGesture, true);
+  document.addEventListener("keydown", firstGesture, true);
+  window.addEventListener("scroll", firstGesture, true);
 
   /* ---- gift panel ---- */
   (function(){
