@@ -393,6 +393,8 @@ footer .sig{margin-top:18px;font-size:13px;letter-spacing:normal;color:rgba(245,
 .card.f2{--f-top:url(img/frame2-background-body-top.webp);--f-bottom:url(img/frame2-background-body-bottom.webp);--f-mid:url(img/frame2-background-body-mid.webp);--r-top:url(img/frame2-background-rule-top.webp);--r-bottom:url(img/frame2-background-rule-bottom.webp);--r-mid:url(img/frame2-background-rule-mid.webp)}
 .card.gb{--f-top:url(img/guestbook-background-body-top.webp);--f-bottom:url(img/guestbook-background-body-bottom.webp);--f-mid:url(img/guestbook-background-body-mid.webp);--r-top:url(img/guestbook-background-rule-top.webp);--r-bottom:url(img/guestbook-background-rule-bottom.webp);--r-mid:url(img/guestbook-background-rule-mid.webp)}
 .music{display:grid!important}
+.music.off{display:none!important}
+.mhint.off{display:none!important}
 /* gallery stage width to match the reference (295px stage, 250x313 active card at 390px) */
 #stage{width:295px}
 #stage .pcard{width:250px;aspect-ratio:auto}
@@ -668,7 +670,7 @@ ol.rtl li.contents{display:contents}
   setTimeout(function(){ if (mHint && bgm.paused) mHint.classList.add("show"); }, 1800);
   bgm.addEventListener("play", function(){ musicBtn.classList.add("on"); if (mHint) mHint.classList.remove("show"); });
   bgm.addEventListener("pause", function(){ musicBtn.classList.remove("on"); });
-  function musicUnavailable(){ try { musicBtn.style.display = "none"; if (mHint) mHint.style.display = "none"; } catch (e) {} }
+  function musicUnavailable(){ try { musicBtn.classList.add("off"); if (mHint) mHint.classList.add("off"); } catch (e) {} }
   bgm.addEventListener("error", musicUnavailable);
   bgm.addEventListener("stalled", function(){ setTimeout(function(){ if (bgm.paused && !bgm.duration) musicUnavailable(); }, 8000); });
   /* petals: reference ambient-fall */
