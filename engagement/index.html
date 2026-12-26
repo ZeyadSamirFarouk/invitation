@@ -657,7 +657,8 @@ ol.rtl li.contents{display:contents}
     bgm.volume = 0.5;
     bgm.loop = true;
     bgm.preload = "metadata";   /* do not pull the 3.5 MB track at page load */
-    try { bgm.setAttribute("playsinline",""); bgm.setAttribute("webkit-playsinline",""); } catch (e) {}
+    bgm.muted = true;           /* muted autoplay is allowed everywhere: the track runs silently until the first gesture */
+    try { bgm.setAttribute("playsinline",""); bgm.setAttribute("webkit-playsinline",""); bgm.setAttribute("x-webkit-airplay","deny"); } catch (e) {}
   }
   var userPaused = false, wantPlay = false, tapDone = false, lastResume = 0, started = false, lastAttempt = 0;
   /* a pause we did not ask for is worth seeing: log who called it */
@@ -698,13 +699,37 @@ ol.rtl li.contents{display:contents}
       setTimeout(function(){ if (bgm.currentTime > 0.05 && !bgm.paused) musicOk(); else musicBlocked(); }, 600);
     }, 700);
   }
+
+  /* muted autoplay: the song is already running when the guest first touches the page */
+  var primeTries = 0;
+  function primeMuted(){
+    if (!bgm || started || !bgm.paused) return;
+    try { bgm.muted = true; } catch (e) {}
+    var pr = bgm.play();
+    if (pr && pr.catch) pr.catch(function(){
+      /* Chrome can refuse the very first muted attempt made while the page is still settling: retry twice */
+      primeTries++;
+      if (primeTries < 3) setTimeout(primeMuted, primeTries === 1 ? 700 : 1400);
+    });
+  }
+  /* the first gesture of any kind: unmute in place, same position, or start it if it never got going */
+  function unmute(){
+    if (!bgm) return;
+    if (started && !bgm.paused && !bgm.muted) return;
+    try { bgm.muted = false; } catch (e) {}
+    if (bgm.paused){ startMusic(); return; }
+    setTimeout(function(){
+      if (bgm.paused || bgm.currentTime < 0.02) startMusic(); else musicOk();
+    }, 120);
+  }
   musicBtn.addEventListener("click", function(e){
     e.stopPropagation();
     if (bgm.paused){ userPaused = false; startMusic(); }
     else { userPaused = true; wantPlay = false; bgm.pause(); }
   });
-  bgm.addEventListener("playing", musicOk);
-  bgm.addEventListener("play", function(){ musicBtn.classList.add("on"); });
+  /* a muted run is not "music on": the control must keep telling the truth */
+  bgm.addEventListener("playing", function(){ if (!bgm.muted) musicOk(); });
+  bgm.addEventListener("play", function(){ if (!bgm.muted) musicBtn.classList.add("on"); });
   bgm.addEventListener("pause", function(){
     musicBtn.classList.remove("on");
     /* a stray pause (audio focus change, in-app browser quirk) gets one guarded resume */
@@ -761,7 +786,7 @@ ol.rtl li.contents{display:contents}
   /* the gate tap is the gesture: play() runs first and synchronously, before any animation work */
   /* the gate tap is the gesture: startMusic() runs first and synchronously, before any animation work.
      pointerdown/touchstart fire before click on Android, so the play() is inside the earliest gesture there is. */
-  function gateTap(){ if (tapDone) return; tapDone = true; startMusic(); }
+  function gateTap(){ if (tapDone) return; tapDone = true; unmute(); }
   openBtn.addEventListener("pointerdown", gateTap);
   openBtn.addEventListener("touchstart", gateTap, {passive:true});
   openBtn.addEventListener("click", function(){ gateTap(); openInvite(); });
@@ -770,7 +795,7 @@ ol.rtl li.contents{display:contents}
   /* The first gesture of any kind anywhere starts the music, and the listeners are removed the moment it plays.
      Passive capture listeners only: they never preventDefault or stopPropagation, so the gate behaves exactly as before. */
   var armed = false;
-  function armedStart(){ if (started) { disarmMusic(); return; } startMusic(); }
+  function armedStart(){ if (started && !bgm.muted) { disarmMusic(); return; } unmute(); }
   function armMusic(){
     if (armed || !bgm) return; armed = true;
     document.addEventListener("pointerdown", armedStart, {capture:true, passive:true});
@@ -786,6 +811,9 @@ ol.rtl li.contents{display:contents}
     window.removeEventListener("scroll", armedStart, true);
   }
   armMusic();
+  /* start the silent run after the entrance has loaded, so it does not compete with the images */
+  if (document.readyState === "complete") setTimeout(primeMuted, 300);
+  else window.addEventListener("load", function(){ setTimeout(primeMuted, 300); });
 
   /* ---- gift panel ---- */
   (function(){
