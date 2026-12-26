@@ -674,6 +674,8 @@ ol.rtl li.contents{display:contents}
   /* play() is the first statement of the gesture, nothing async before it, nothing wrapped around it */
   function tapPlay(){
     if (!bgm) return;
+    /* nothing may leave it muted: unmute explicitly, then play, both synchronously inside the gesture */
+    try { bgm.muted = false; } catch (e) {}
     try { bgm.play(); } catch (e) {}
     setTimeout(function(){
       bgmUi();
