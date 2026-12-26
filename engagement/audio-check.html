@@ -6,151 +6,82 @@
 <meta name="robots" content="noindex">
 <title>فحص الصوت</title>
 </head>
-<body style="margin:16px;font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;background:#fff;color:#000">
+<body style="margin:0;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;background:#fff;color:#000">
 
-<p style="font-size:22px;font-weight:700;margin:0 0 16px">صور الشاشة دي وابعتها.</p>
+<div id="top">
+  <button id="go" type="button" style="display:block;width:100%;min-height:190px;font-size:34px;font-weight:800;line-height:1.3;padding:24px 12px;margin:0 0 12px;border:3px solid #000;border-radius:12px;background:#fff">اضغط هنا وخلاص</button>
+  <p style="font-size:17px;margin:0 0 12px">دوس الزرار مرة واحدة وبس. هيشتغل لوحده وبيحاول يشغّل الصوت من كذا مصدر، وبعدها بيقولك النتيجة في أول الصفحة.</p>
+</div>
 
-<button id="b1" type="button" style="display:block;width:100%;font-size:20px;font-weight:700;padding:22px 12px;margin:0 0 12px">تشغيل من السيرفر الخارجي</button>
-<button id="b2" type="button" style="display:block;width:100%;font-size:20px;font-weight:700;padding:22px 12px;margin:0 0 12px">تشغيل من نفس الموقع</button>
-<button id="b3" type="button" style="display:block;width:100%;font-size:20px;font-weight:700;padding:22px 12px;margin:0 0 12px">تشغيل بصيغة أخرى</button>
-<button id="b4" type="button" style="display:block;width:100%;font-size:20px;font-weight:700;padding:22px 12px;margin:0 0 12px">تشغيل بمستوى ٥٠٪ زي صفحة الدعوة</button>
-<p style="font-size:15px;margin:0 0 14px">التلاتة اللي فوق بيشتغلوا على مستوى ١٠٠٪. الرابع بيشتغل على ٥٠٪، وهو نفس اللي بتعمله صفحة الدعوة.</p>
+<div id="verdict" style="display:none;margin:0 0 18px"></div>
 
-<audio id="a" preload="none"></audio>
+<p style="font-size:15px;font-weight:700;margin:18px 0 6px">التفاصيل (لو احتجناها)</p>
+<pre id="log" style="direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;font-size:13px;line-height:1.5;background:#f2f2f2;padding:10px;margin:0 0 14px;border:1px solid #ccc">…</pre>
 
-<p style="font-size:17px;font-weight:700;margin:20px 0 6px">هل الصوت بيتولد فعلاً؟</p>
-<p style="font-size:15px;margin:0 0 10px">التحليل ده بيشتغل على ملف نفس الموقع (٢٠ ثانية)، لأن المتصفح بيكتم صوت الملفات الخارجية جوه التحليل حتى لو بتشتغل عادي. فلو هنا طلع peak أكبر من صفر يبقى الصفحة بتطلّع صوت فعلاً.</p>
-<button id="ban" type="button" style="display:block;width:100%;font-size:20px;font-weight:700;padding:22px 12px;margin:0 0 12px">تشغيل مع تحليل الصوت</button>
-<pre id="anout" style="direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;font-size:14px;line-height:1.5;background:#eef4ff;padding:10px;margin:0 0 14px;border:1px solid #9bb6e0">…</pre>
-<audio id="an" preload="none"></audio>
-
-<p style="font-size:17px;font-weight:700;margin:0 0 6px">زر المتصفح نفسه</p>
-<p style="font-size:15px;margin:0 0 8px">دوس زرار التشغيل اللي جوه الصندوق ده (زرار المتصفح، مش بتاعنا).</p>
+<p style="font-size:15px;font-weight:700;margin:0 0 6px">زر المتصفح نفسه</p>
 <audio id="native" controls preload="none" src="https://cdn.chungdoi.com/music/yt-9242060c-c98.mp3" style="display:block;width:100%;margin:0 0 14px"></audio>
 
-<p style="font-size:17px;font-weight:700;margin:18px 0 6px">آخر محاولة</p>
-<p id="last" style="font-size:16px;margin:0 0 14px">—</p>
-
-<p style="font-size:17px;font-weight:700;margin:0 0 6px">الحالة الآن</p>
-<pre id="status" style="direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;font-size:14px;line-height:1.5;background:#f0f0f0;padding:10px;margin:0 0 14px;border:1px solid #ccc">…</pre>
-
-<p style="font-size:17px;font-weight:700;margin:0 0 6px">الأحداث</p>
-<pre id="log" style="direction:ltr;text-align:left;white-space:pre-wrap;font-size:13px;line-height:1.45;background:#f0f0f0;padding:10px;margin:0 0 14px;border:1px solid #ccc">…</pre>
-
-<p style="font-size:17px;font-weight:700;margin:0 0 6px">قياس الوصول للملف من عنصر صوت</p>
-<pre id="probed" style="direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;font-size:13px;line-height:1.45;background:#f0f0f0;padding:10px;margin:0 0 14px;border:1px solid #ccc">…</pre>
-<audio id="probe" preload="auto"></audio>
-
-<p style="font-size:17px;font-weight:700;margin:0 0 6px">fetch على ملف السيرفر الخارجي</p>
-<pre id="fetched" style="direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;font-size:13px;line-height:1.45;background:#f0f0f0;padding:10px;margin:0;border:1px solid #ccc">…</pre>
+<audio id="e1" preload="none"></audio>
+<audio id="e2" preload="none"></audio>
+<audio id="e3" preload="none"></audio>
+<audio id="e4" preload="none"></audio>
 
 <script>
 (function(){
   var CDN = "https://cdn.chungdoi.com/music/yt-9242060c-c98.mp3";
   var SAME = "audio-check-a.mp3";
   var OTHER = "audio-check-b.m4a";
-  var a = document.getElementById("a");
-  var statusEl = document.getElementById("status");
   var logEl = document.getElementById("log");
-  var lastEl = document.getElementById("last");
-  var fetchedEl = document.getElementById("fetched");
-  var logLines = [];
+  var lines = [];
+  function log(l){ lines.push(l); logEl.textContent = lines.join("\n"); }
 
-  function log(line){
-    var t = new Date().toISOString().slice(11,23);
-    logLines.push(t + "  " + line);
-    if (logLines.length > 14) logLines.shift();
-    logEl.textContent = logLines.join("\n");
-  }
-  function paint(){
-    var ua = navigator.userActivation || {};
-    statusEl.textContent =
-      "userAgent: " + navigator.userAgent + "\n" +
-      "currentSrc: " + (a.currentSrc || "(none)") + "\n" +
-      "readyState: " + a.readyState + "   networkState: " + a.networkState + "\n" +
-      "paused: " + a.paused + "   muted: " + a.muted + "   volume: " + a.volume + "\n" +
-      "currentTime: " + (a.currentTime ? a.currentTime.toFixed(2) : "0") + "   duration: " + (isNaN(a.duration) ? "NaN" : a.duration) + "\n" +
-      "error: " + (a.error ? a.error.code + " — " + a.error.message : "none") + "\n" +
-      "userActivation: isActive=" + ua.isActive + "  hasBeenActive=" + ua.hasBeenActive + "\n" +
-      "canPlayType mp3: " + (a.canPlayType("audio/mpeg") || "''") + "   mp4/aac: " + (a.canPlayType('audio/mp4; codecs="mp4a.40.2"') || "''");
-  }
-  ["play","playing","pause","waiting","stalled","suspend","error","loadedmetadata","canplay","canplaythrough","ended","volumechange","ratechange"]
-    .forEach(function(ev){ a.addEventListener(ev, function(){ log(ev + "  t=" + a.currentTime.toFixed(2) + "  paused=" + a.paused); paint(); }); });
-
-  function attempt(label, src){
-    var ua = navigator.userActivation || {};
-    var active = ua.isActive;
-    lastEl.textContent = label + " — بدأ";
-    log("== " + label + "  isActive=" + active);
-    try { a.pause(); } catch (e) {}
-    a.src = src;
-    var pr;
-    try { pr = a.play(); }
-    catch (e) {
-      lastEl.textContent = label + " — play() رمى استثناء: " + (e && e.name) + " — " + (e && e.message);
-      log("THROW " + (e && e.name) + " — " + (e && e.message));
-      paint(); return;
-    }
-    if (pr && pr.then){
-      pr.then(function(){
-        lastEl.textContent = label + " — play() نجحت (isActive=" + active + ")";
-        log("play() resolved");
-        paint();
-      }).catch(function(err){
-        lastEl.textContent = label + " — play() اترفضت: " + (err && err.name) + " — " + (err && err.message) + " (isActive=" + active + ")";
-        log("REJECT " + (err && err.name) + " — " + (err && err.message));
-        paint();
-      });
-    } else {
-      lastEl.textContent = label + " — play() من غير promise (isActive=" + active + ")";
-    }
-    paint();
+  function step(el, src, vol, label, ms){
+    return new Promise(function(resolve){
+      var res = { label: label, vol: vol, err: null, ok: false, t: 0 };
+      try { el.volume = vol; } catch (e) {}
+      el.src = src;
+      var pr = null;
+      try { pr = el.play(); }
+      catch (e) { res.err = (e && e.name) + ": " + (e && e.message); }
+      if (pr && pr.catch) pr.catch(function(e){ res.err = (res.err ? res.err + " / " : "") + (e && e.name) + ": " + (e && e.message); });
+      setTimeout(function(){
+        res.t = el.currentTime; res.paused = el.paused; res.rs = el.readyState;
+        res.ok = (el.currentTime > 0.25 && !el.paused);
+        log(label + "  →  ok=" + res.ok + "  t=" + el.currentTime.toFixed(2) + "  paused=" + el.paused + "  readyState=" + el.readyState + (res.err ? "  error=" + res.err : ""));
+        try { el.pause(); } catch (e) {}
+        resolve(res);
+      }, ms);
+    });
   }
 
-  document.getElementById("b1").addEventListener("click", function(){ attempt("السيرفر الخارجي", CDN); });
-  document.getElementById("b2").addEventListener("click", function(){ attempt("نفس الموقع", SAME); });
-  document.getElementById("b3").addEventListener("click", function(){ attempt("صيغة أخرى", OTHER); });
-  document.getElementById("b4").addEventListener("click", function(){ a.volume = 0.5; attempt("نفس السيرفر بمستوى ٥٠٪", CDN); });
-
-  setInterval(paint, 400);
-  paint();
-
-  /* Web Audio analyser: does the pipeline actually produce sound, or only claim to play? */
-  (function(){
-    var btn = document.getElementById("ban");
-    var out = document.getElementById("anout");
-    var el = document.getElementById("an");
-    var ctx = null, srcNode = null, an = null;
-    var lines = [];
-    function show(){ out.textContent = lines.join("\n"); }
-    btn.addEventListener("click", function(){
-      lines = [];
+  function analyse(el, src){
+    return new Promise(function(resolve){
+      var out = { peak: null, state: "غير متاح", note: "" };
       var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC){ lines.push("AudioContext: غير متاح في هذا المتصفح"); show(); return; }
-      if (!ctx){ try { ctx = new AC(); } catch (e) { lines.push("new AudioContext: " + e.name + " — " + e.message); show(); return; } }
-      lines.push("AudioContext state قبل: " + ctx.state);
+      if (!AC){ out.note = "AudioContext غير متاح"; log("تحليل: " + out.note); return resolve(out); }
+      var ctx;
+      try { ctx = new AC(); } catch (e) { out.note = "new AudioContext: " + e.name; log("تحليل: " + out.note); return resolve(out); }
+      out.state = ctx.state;
+      log("تحليل: AudioContext state قبل = " + ctx.state);
       if (ctx.state === "suspended"){
-        lines.push("resume() اتنادى");
         try {
           var r = ctx.resume();
-          if (r && r.then) r.then(function(){ lines.push("resume() resolved — state: " + ctx.state); show(); })
-                            .catch(function(e){ lines.push("resume() rejected: " + e.name + " — " + e.message); show(); });
-        } catch (e) { lines.push("resume() رمى استثناء: " + e.name + " — " + e.message); }
+          if (r && r.then) r.then(function(){ out.state = ctx.state; log("تحليل: resume() resolved — state = " + ctx.state); })
+                            .catch(function(e){ log("تحليل: resume() rejected — " + e.name + ": " + e.message); });
+        } catch (e) { log("تحليل: resume() رمى استثناء — " + e.name); }
       }
-      if (!srcNode){
-        try {
-          srcNode = ctx.createMediaElementSource(el);
-          an = ctx.createAnalyser();
-          an.fftSize = 2048;
-          srcNode.connect(an);
-          an.connect(ctx.destination);
-          lines.push("media element source: اتوصّل بالتحليل والمخرج");
-        } catch (e) { lines.push("createMediaElementSource: " + e.name + " — " + e.message); show(); return; }
-      }
-      if (!el.src) el.src = SAME;   /* same-origin: a cross-origin file reads as silence through Web Audio */
+      var an, srcNode;
+      try {
+        srcNode = ctx.createMediaElementSource(el);
+        an = ctx.createAnalyser();
+        an.fftSize = 2048;
+        srcNode.connect(an);
+        an.connect(ctx.destination);
+      } catch (e) { out.note = "createMediaElementSource: " + e.name; log("تحليل: " + out.note); return resolve(out); }
+      el.src = src;
       var pr = null;
-      try { pr = el.play(); } catch (e) { lines.push("play() رمى استثناء: " + e.name + " — " + e.message); show(); return; }
-      if (pr && pr.catch) pr.catch(function(e){ lines.push("play() rejected: " + e.name + " — " + e.message); show(); });
+      try { pr = el.play(); } catch (e) { log("تحليل: play() رمى استثناء — " + e.name); }
+      if (pr && pr.catch) pr.catch(function(e){ log("تحليل: play() rejected — " + (e && e.name) + ": " + (e && e.message)); });
       var buf = new Float32Array(an.fftSize);
       var peak = 0, frames = 0;
       var iv = setInterval(function(){
@@ -158,75 +89,77 @@
         for (var i = 0; i < buf.length; i++){ var v = buf[i] < 0 ? -buf[i] : buf[i]; if (v > peak) peak = v; }
         frames++;
       }, 50);
-      show();
       setTimeout(function(){
         clearInterval(iv);
-        lines.push("--- بعد ثانية ونص ---");
-        lines.push("frames sampled: " + frames);
-        lines.push("peak amplitude: " + peak.toFixed(6));
-        lines.push("AudioContext state بعد: " + ctx.state);
-        lines.push("element: paused=" + el.paused + " muted=" + el.muted + " volume=" + el.volume + " t=" + el.currentTime.toFixed(2) + " readyState=" + el.readyState);
-        lines.push(peak > 0.0005 ? "النتيجة: الصوت بيتولد فعلاً في الصفحة (peak أكبر من صفر)" : "النتيجة: الصفحة بتقول شغال لكن مفيش صوت بيتولد (peak = صفر)");
-        show();
+        out.peak = peak; out.state = ctx.state;
+        log("تحليل: frames=" + frames + "  peak=" + peak.toFixed(6) + "  state=" + ctx.state + "  element t=" + el.currentTime.toFixed(2) + " paused=" + el.paused);
+        try { el.pause(); } catch (e) {}
+        resolve(out);
       }, 1500);
     });
-  })();
+  }
 
-  (function(){
-    var started = Date.now();
-    var out = [];
-    function show(){ fetchedEl.textContent = out.join("\n"); }
-    out.push("fetch (cors) " + CDN);
-    if (typeof fetch !== "function"){ out.push("fetch غير متاح في هذا المتصفح"); show(); return; }
-    show();
-    fetch(CDN, {method:"GET", headers:{"Range":"bytes=0-1"}})
+  function verdictBlock(title, rows){
+    var d = document.getElementById("verdict");
+    var html = '<div style="border:4px solid #000;border-radius:14px;padding:18px 14px;margin:0 0 14px">' +
+      '<div style="font-size:30px;font-weight:900;line-height:1.35;text-align:center">' + title + '</div>';
+    rows.forEach(function(r){
+      html += '<div style="font-size:17px;line-height:1.6;margin-top:12px;text-align:right">' + r + '</div>';
+    });
+    html += '</div>';
+    d.innerHTML = html;
+    d.style.display = "block";
+    document.getElementById("top").style.display = "none";
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  var busy = false;
+  document.getElementById("go").addEventListener("click", function(){
+    if (busy) return;
+    busy = true;
+    document.getElementById("go").textContent = "بنجرب… استنى ثانية";
+    lines = []; logEl.textContent = "…";
+    var ua = navigator.userActivation || {};
+    log("userAgent: " + navigator.userAgent);
+    log("isActive عند الضغط: " + ua.isActive + "   hasBeenActive: " + ua.hasBeenActive);
+
+    var s1, s1b, s2, s3, an;
+    step(document.getElementById("e1"), CDN, 0.5, "١ السيرفر الخارجي بمستوى ٥٠٪", 3000)
       .then(function(r){
-        out.push("status: " + r.status + " " + r.statusText);
-        out.push("type: " + (r.type || ""));
-        out.push("content-type: " + r.headers.get("content-type"));
-        out.push("content-length: " + r.headers.get("content-length"));
-        out.push("content-range: " + r.headers.get("content-range"));
-        out.push("server: " + r.headers.get("server"));
-        out.push("cf-cache-status: " + r.headers.get("cf-cache-status"));
-        out.push("elapsed ms: " + (Date.now() - started));
-        show();
+        s1 = r;
+        if (r.ok) return null;
+        return step(document.getElementById("e1"), CDN, 1, "١ب نفس الملف بمستوى ١٠٠٪", 3000).then(function(r2){ s1b = r2; });
       })
-      .catch(function(e){
-        out.push("FETCH BLOCKED: " + (e && e.name) + " — " + (e && e.message));
-        out.push("(لو الرسالة Failed to fetch فده منع CORS من المتصفح، مش دليل إن السيرفر رافض. القياس اللي تحت هو اللي يهم)");
-        out.push("elapsed ms: " + (Date.now() - started));
-        show();
-        var t2 = Date.now();
-        fetch(CDN, {mode:"no-cors"}).then(function(r){
-          out.push("fetch (no-cors) type: " + r.type + "  status: " + r.status + "  elapsed ms: " + (Date.now() - t2));
-          show();
-        }).catch(function(e2){
-          out.push("fetch (no-cors) FAILED: " + (e2 && e2.name) + " — " + (e2 && e2.message));
-          show();
-        });
-      });
-  })();
+      .then(function(){ return step(document.getElementById("e2"), SAME, 1, "٢ ملف نفس الموقع mp3", 3000); })
+      .then(function(r){ s2 = r; return step(document.getElementById("e3"), OTHER, 1, "٣ ملف نفس الموقع m4a", 3000); })
+      .then(function(r){ s3 = r; return analyse(document.getElementById("e4"), SAME); })
+      .then(function(r){
+        an = r;
+        var cdnOk = (s1 && s1.ok) || (s1b && s1b.ok);
+        var sameOk = s2 && s2.ok;
+        var otherOk = s3 && s3.ok;
+        var measured = an && an.peak !== null;
+        var peak = measured ? an.peak : null;
+        var title;
+        if (!cdnOk && !sameOk && !otherOk) title = "مفيش صوت بيطلع خالص على التليفون ده";
+        else if (measured && peak <= 0.0005) title = "مفيش صوت بيطلع خالص على التليفون ده";
+        else if (!cdnOk && (sameOk || otherOk)) title = "الصوت مش بيطلع من السيرفر الخارجي بس، والملف من موقعك شغال";
+        else title = "الصوت شغال عادي على التليفون ده";
 
-  /* does the file actually arrive at this device? measured with a media element, which CORS does not block */
-  (function(){
-    var probe = document.getElementById("probe");
-    var probeEl = document.getElementById("probed");
-    var lines = [];
-    function show(){ probeEl.textContent = lines.join("\n"); }
-    ["loadstart","progress","suspend","stalled","loadedmetadata","canplay","canplaythrough","error","abort","emptied"]
-      .forEach(function(ev){ probe.addEventListener(ev, function(){ lines.push(ev + "  rs=" + probe.readyState + "  ns=" + probe.networkState); show(); }); });
-    probe.src = CDN;
-    show();
-    setTimeout(function(){
-      var b = probe.buffered;
-      lines.push("--- بعد 4 ثواني ---");
-      lines.push("readyState: " + probe.readyState + "   networkState: " + probe.networkState);
-      lines.push("duration: " + (isNaN(probe.duration) ? "NaN" : probe.duration));
-      lines.push("buffered ranges: " + b.length + (b.length ? ("   buffered end: " + b.end(b.length-1).toFixed(2) + "s") : ""));
-      lines.push("error: " + (probe.error ? probe.error.code + " — " + probe.error.message : "none"));
-      show();
-    }, 4000);
-  })();
+        function yes(b){ return b ? "شغال" : "مش شغال"; }
+        var rows = [];
+        rows.push("السيرفر الخارجي (بمستوى ٥٠٪ زي الدعوة): " + yes(s1 && s1.ok) + (s1b ? (" — بمستوى ١٠٠٪: " + yes(s1b.ok)) : ""));
+        rows.push("ملف من موقعك mp3: " + yes(sameOk) + " — m4a: " + yes(otherOk));
+        rows.push("أقصى شدة صوت اتقاست: " + (measured ? peak.toFixed(4) : "مش اتقاست") + " — حالة الصوت في المتصفح: " + (an ? an.state : "غير معروفة"));
+        var errs = [];
+        [s1, s1b, s2, s3].forEach(function(s){ if (s && s.err) errs.push(s.label + ": " + s.err); });
+        if (an && an.note) errs.push("تحليل: " + an.note);
+        if (errs.length) rows.push("رسالة الخطأ: " + errs.join(" — "));
+        verdictBlock(title, rows);
+        log("=== الحكم: " + title);
+      })
+      .catch(function(e){ log("خطأ غير متوقع: " + (e && e.message)); });
+  });
 })();
 </script>
 </body>
